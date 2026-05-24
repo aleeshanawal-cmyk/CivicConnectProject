@@ -1,0 +1,1359 @@
+Move-Item ".\civconnect_smart_city_portal.html" ".\CivicConnect\"<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CivConnect</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+--navy:#0f2744;--blue:#1d5fad;--blue-light:#e8f2fd;--blue-mid:#3a82d8;
+--slate:#64748b;--slate-light:#f1f5f9;--white:#ffffff;
+--green:#16a34a;--green-light:#dcfce7;--amber:#d97706;--amber-light:#fef3c7;
+--red:#dc2626;--red-light:#fee2e2;--purple:#7c3aed;--purple-light:#ede9fe;
+--gray:#6b7280;--gray-light:#f9fafb;--border:#e2e8f0;
+--sidebar:240px;--radius:8px;--radius-lg:12px;
+}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:#f8fafc;color:#1e293b;font-size:14px;min-height:100vh}
+button{font-family:inherit;cursor:pointer;border:none;outline:none}
+input,select,textarea{font-family:inherit;font-size:14px;outline:none}
+h1,h2,h3,h4{font-weight:700;line-height:1.3}
+
+/* LANDING PAGE */
+.landing{min-height:100vh;background:var(--navy)}
+.land-nav{display:flex;align-items:center;justify-content:space-between;padding:1.2rem 3rem;border-bottom:1px solid rgba(255,255,255,.1)}
+.land-logo{display:flex;align-items:center;gap:10px;color:white;font-size:1.2rem;font-weight:700}
+.land-logo-icon{width:36px;height:36px;background:var(--blue-mid);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.1rem}
+.land-nav-links{display:flex;gap:2rem;color:rgba(255,255,255,.7);font-size:.9rem}
+.land-nav-links span{cursor:pointer;transition:color .2s}
+.land-nav-links span:hover{color:white}
+.land-btns{display:flex;gap:.75rem}
+.btn-outline{padding:.5rem 1.2rem;border:1px solid rgba(255,255,255,.4);border-radius:6px;color:white;background:transparent;font-size:.875rem;font-weight:500;cursor:pointer;transition:all .2s}
+.btn-outline:hover{background:rgba(255,255,255,.1)}
+.btn-primary{padding:.5rem 1.2rem;border-radius:6px;background:var(--blue-mid);color:white;font-size:.875rem;font-weight:600;cursor:pointer;transition:all .2s}
+.btn-primary:hover{background:#2563eb}
+.hero{padding:5rem 3rem 4rem;text-align:center;color:white}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(58,130,216,.2);border:1px solid rgba(58,130,216,.4);padding:.35rem 1rem;border-radius:20px;font-size:.8rem;color:#93c5fd;margin-bottom:1.5rem}
+.hero h1{font-size:3.5rem;line-height:1.15;max-width:700px;margin:0 auto 1.2rem;font-family:'DM Serif Display',serif;font-weight:400}
+.hero h1 span{color:#60a5fa}
+.hero p{color:rgba(255,255,255,.65);font-size:1.05rem;max-width:500px;margin:0 auto 2.5rem;line-height:1.7}
+.hero-ctas{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.btn-hero{padding:.85rem 2rem;border-radius:8px;font-size:.95rem;font-weight:600;cursor:pointer;transition:all .2s}
+.btn-hero-primary{background:var(--blue-mid);color:white;border:2px solid var(--blue-mid)}
+.btn-hero-primary:hover{background:#2563eb;border-color:#2563eb}
+.btn-hero-outline{background:transparent;color:white;border:2px solid rgba(255,255,255,.4)}
+.btn-hero-outline:hover{background:rgba(255,255,255,.08)}
+.stats-bar{display:flex;justify-content:center;gap:4rem;padding:2rem;border-top:1px solid rgba(255,255,255,.08);margin-top:2rem;flex-wrap:wrap}
+.stat-item{text-align:center;color:white}
+.stat-item .num{font-size:2rem;font-weight:700;color:#60a5fa}
+.stat-item .lbl{font-size:.8rem;color:rgba(255,255,255,.5);margin-top:.2rem}
+.land-section{padding:4rem 3rem;background:white}
+.land-section:nth-child(even){background:var(--gray-light)}
+.section-tag{display:inline-block;background:var(--blue-light);color:var(--blue);padding:.3rem .9rem;border-radius:20px;font-size:.78rem;font-weight:600;margin-bottom:.8rem}
+.section-title{font-size:2rem;font-family:'DM Serif Display',serif;font-weight:400;color:var(--navy);margin-bottom:.6rem}
+.section-sub{color:var(--slate);line-height:1.7;max-width:500px;font-size:.92rem}
+.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem;margin-top:2.5rem}
+.feature-card{background:white;border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.5rem}
+.feature-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin-bottom:1rem}
+.feature-card h4{font-size:.95rem;color:var(--navy);margin-bottom:.4rem}
+.feature-card p{color:var(--slate);font-size:.82rem;line-height:1.6}
+.depts-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.5rem;margin-top:2.5rem}
+.dept-card{border-radius:var(--radius-lg);padding:2rem;color:white;position:relative;overflow:hidden}
+.dept-card::after{content:'';position:absolute;right:-20px;top:-20px;width:100px;height:100px;border-radius:50%;background:rgba(255,255,255,.1)}
+.dept-card h3{font-size:1.1rem;margin-bottom:.5rem}
+.dept-card p{font-size:.83rem;opacity:.8;line-height:1.6}
+.dept-card .dept-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1rem}
+.dept-tag{background:rgba(255,255,255,.2);padding:.2rem .7rem;border-radius:12px;font-size:.75rem}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1.5rem;margin-top:2.5rem}
+.step{text-align:center}
+.step-num{width:48px;height:48px;border-radius:50%;background:var(--blue);color:white;font-size:1.1rem;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem}
+.step h4{font-size:.92rem;color:var(--navy);margin-bottom:.4rem;font-weight:600}
+.step p{color:var(--slate);font-size:.82rem;line-height:1.6}
+.land-footer{background:#0a1929;color:rgba(255,255,255,.5);text-align:center;padding:1.5rem;font-size:.8rem}
+
+/* AUTH */
+.auth-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0f2744 0%,#1d5fad 100%);padding:2rem}
+.auth-card{background:white;border-radius:var(--radius-lg);padding:2.5rem;width:100%;max-width:420px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.auth-logo{display:flex;align-items:center;gap:10px;margin-bottom:2rem;justify-content:center}
+.auth-logo-icon{width:40px;height:40px;background:var(--navy);border-radius:10px;display:flex;align-items:center;justify-content:center;color:white;font-size:1.2rem;font-weight:700}
+.auth-logo span{font-size:1.2rem;font-weight:700;color:var(--navy)}
+.auth-title{font-size:1.4rem;color:var(--navy);margin-bottom:.3rem;text-align:center}
+.auth-sub{color:var(--slate);font-size:.85rem;text-align:center;margin-bottom:1.8rem}
+.form-group{margin-bottom:1.1rem}
+.form-label{display:block;font-size:.82rem;font-weight:600;color:var(--navy);margin-bottom:.4rem}
+.form-input{width:100%;padding:.65rem 1rem;border:1.5px solid var(--border);border-radius:var(--radius);font-size:.9rem;transition:border .2s;background:#fafafa}
+.form-input:focus{border-color:var(--blue-mid);background:white}
+.form-select{width:100%;padding:.65rem 1rem;border:1.5px solid var(--border);border-radius:var(--radius);font-size:.9rem;background:#fafafa;color:#1e293b}
+.form-select:focus{border-color:var(--blue-mid)}
+.form-textarea{width:100%;padding:.65rem 1rem;border:1.5px solid var(--border);border-radius:var(--radius);font-size:.9rem;resize:vertical;min-height:90px;background:#fafafa;color:#1e293b}
+.form-textarea:focus{border-color:var(--blue-mid)}
+.btn-full{width:100%;padding:.8rem;border-radius:var(--radius);background:var(--navy);color:white;font-size:.95rem;font-weight:600;cursor:pointer;transition:background .2s}
+.btn-full:hover{background:var(--blue)}
+.auth-switch{text-align:center;margin-top:1.2rem;font-size:.83rem;color:var(--slate)}
+.auth-switch span{color:var(--blue);font-weight:600;cursor:pointer}
+.role-tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:.5rem;margin-bottom:1.5rem}
+.role-tab{padding:.6rem;border:1.5px solid var(--border);border-radius:var(--radius);text-align:center;cursor:pointer;font-size:.82rem;font-weight:500;color:var(--slate);transition:all .2s}
+.role-tab.active{border-color:var(--blue-mid);background:var(--blue-light);color:var(--blue)}
+.otp-inputs{display:flex;gap:.7rem;justify-content:center;margin:1.5rem 0}
+.otp-input{width:52px;height:56px;border:2px solid var(--border);border-radius:var(--radius);text-align:center;font-size:1.5rem;font-weight:700;color:var(--navy);transition:border .2s}
+.otp-input:focus{border-color:var(--blue-mid);outline:none}
+
+/* APP LAYOUT */
+.app{display:flex;min-height:100vh}
+.sidebar{width:var(--sidebar);background:var(--navy);color:white;display:flex;flex-direction:column;position:fixed;top:0;left:0;height:100vh;z-index:100;overflow-y:auto}
+.sidebar-logo{padding:1.2rem 1.2rem 0;display:flex;align-items:center;gap:10px;margin-bottom:1.5rem}
+.sidebar-logo-icon{width:36px;height:36px;background:var(--blue-mid);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1rem;font-weight:700}
+.sidebar-logo span{font-size:1rem;font-weight:700}
+.sidebar-section{padding:0 .8rem;margin-bottom:.3rem}
+.sidebar-section-label{font-size:.68rem;font-weight:600;color:rgba(255,255,255,.35);text-transform:uppercase;letter-spacing:.08em;padding:.6rem .5rem .3rem}
+.nav-item{display:flex;align-items:center;gap:.65rem;padding:.65rem .8rem;border-radius:var(--radius);cursor:pointer;color:rgba(255,255,255,.65);font-size:.875rem;font-weight:500;transition:all .2s;margin-bottom:2px}
+.nav-item:hover{background:rgba(255,255,255,.08);color:white}
+.nav-item.active{background:var(--blue-mid);color:white}
+.nav-icon{font-size:1rem;width:18px;text-align:center}
+.sidebar-user{margin-top:auto;padding:1rem;border-top:1px solid rgba(255,255,255,.1)}
+.sidebar-user-info{display:flex;align-items:center;gap:.7rem}
+.avatar{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;flex-shrink:0}
+.avatar-sm{width:28px;height:28px;font-size:.7rem}
+.avatar-lg{width:48px;height:48px;font-size:1rem}
+.sidebar-user-name{font-size:.83rem;font-weight:600}
+.sidebar-user-role{font-size:.72rem;color:rgba(255,255,255,.5)}
+.logout-btn{margin-top:.7rem;width:100%;padding:.55rem;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.7);border-radius:6px;font-size:.8rem;cursor:pointer;transition:all .2s;font-family:inherit}
+.logout-btn:hover{background:rgba(255,255,255,.15);color:white}
+.main{margin-left:var(--sidebar);flex:1;display:flex;flex-direction:column}
+.topbar{background:white;border-bottom:1px solid var(--border);padding:.9rem 1.8rem;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50}
+.topbar-title{font-size:1rem;font-weight:700;color:var(--navy)}
+.topbar-sub{font-size:.78rem;color:var(--slate);margin-top:2px}
+.topbar-right{display:flex;align-items:center;gap:.8rem}
+.notif-btn{position:relative;width:36px;height:36px;border-radius:8px;background:var(--gray-light);border:1px solid var(--border);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1rem;color:var(--slate)}
+.notif-dot{position:absolute;top:6px;right:6px;width:8px;height:8px;background:var(--red);border-radius:50%;border:2px solid white}
+.page{padding:1.8rem;flex:1}
+
+/* CARDS & COMPONENTS */
+.page-header{margin-bottom:1.5rem}
+.page-header h2{font-size:1.3rem;color:var(--navy);margin-bottom:.2rem}
+.page-header p{color:var(--slate);font-size:.85rem}
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1rem;margin-bottom:1.5rem}
+.stat-card{background:white;border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.2rem;display:flex;flex-direction:column;gap:.5rem}
+.stat-card .label{font-size:.78rem;color:var(--slate);font-weight:500}
+.stat-card .value{font-size:1.8rem;font-weight:700;color:var(--navy);line-height:1}
+.stat-card .change{font-size:.75rem;display:flex;align-items:center;gap:.25rem}
+.stat-card .change.up{color:var(--green)}
+.stat-card .change.down{color:var(--red)}
+.stat-card .icon-wrap{width:40px;height:40px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;margin-bottom:.3rem}
+.card{background:white;border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden}
+.card-header{padding:1rem 1.2rem;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.card-title{font-size:.95rem;font-weight:700;color:var(--navy)}
+.card-body{padding:1.2rem}
+.badge{display:inline-flex;align-items:center;padding:.25rem .7rem;border-radius:20px;font-size:.72rem;font-weight:600;gap:.3rem}
+.badge-blue{background:var(--blue-light);color:var(--blue)}
+.badge-green{background:var(--green-light);color:var(--green)}
+.badge-amber{background:var(--amber-light);color:var(--amber)}
+.badge-red{background:var(--red-light);color:var(--red)}
+.badge-purple{background:var(--purple-light);color:var(--purple)}
+.badge-gray{background:#f1f5f9;color:var(--gray)}
+.badge-navy{background:#e8edf5;color:var(--navy)}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+thead th{background:#f8fafc;padding:.75rem 1rem;text-align:left;font-size:.78rem;font-weight:600;color:var(--slate);border-bottom:1px solid var(--border)}
+tbody td{padding:.8rem 1rem;border-bottom:1px solid #f1f5f9;font-size:.85rem;color:#334155;vertical-align:middle}
+tbody tr:hover{background:#fafbff}
+tbody tr:last-child td{border-bottom:none}
+.btn-sm{padding:.4rem .9rem;border-radius:6px;font-size:.78rem;font-weight:600;cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;gap:.4rem}
+.btn-blue{background:var(--blue-mid);color:white;border:none}
+.btn-blue:hover{background:#2563eb}
+.btn-ghost{background:transparent;border:1px solid var(--border);color:var(--slate)}
+.btn-ghost:hover{background:var(--gray-light)}
+.btn-danger{background:var(--red-light);color:var(--red);border:1px solid #fecaca}
+.btn-danger:hover{background:#fee2e2}
+.btn-success{background:var(--green-light);color:var(--green);border:1px solid #bbf7d0}
+.filter-row{display:flex;gap:.7rem;margin-bottom:1.2rem;flex-wrap:wrap;align-items:center}
+.filter-select{padding:.5rem .8rem;border:1.5px solid var(--border);border-radius:var(--radius);font-size:.82rem;background:white;color:#334155;cursor:pointer}
+.filter-select:focus{border-color:var(--blue-mid)}
+.search-input{padding:.5rem .9rem;border:1.5px solid var(--border);border-radius:var(--radius);font-size:.82rem;min-width:200px;background:white}
+.search-input:focus{border-color:var(--blue-mid)}
+.timeline{padding:.5rem 0}
+.tl-item{display:flex;gap:.85rem;padding-bottom:1.2rem;position:relative}
+.tl-item:not(:last-child)::before{content:'';position:absolute;left:14px;top:28px;width:1.5px;height:calc(100% - 14px);background:var(--border)}
+.tl-dot{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.75rem;flex-shrink:0;z-index:1}
+.tl-content .tl-title{font-size:.85rem;font-weight:600;color:var(--navy)}
+.tl-content .tl-time{font-size:.75rem;color:var(--slate);margin-top:.15rem}
+.tl-content .tl-note{font-size:.82rem;color:#475569;margin-top:.3rem;background:#f8fafc;padding:.5rem .75rem;border-radius:6px;border-left:3px solid var(--border)}
+.sla-bar{height:6px;border-radius:3px;background:#e2e8f0;overflow:hidden;margin-top:.3rem}
+.sla-fill{height:100%;border-radius:3px;transition:width .5s}
+.priority-dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:.4rem}
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200;display:flex;align-items:center;justify-content:center;padding:1rem}
+.modal{background:white;border-radius:var(--radius-lg);width:100%;max-width:540px;max-height:90vh;overflow-y:auto;box-shadow:0 25px 60px rgba(0,0,0,.2)}
+.modal-header{padding:1.2rem 1.5rem;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:white}
+.modal-header h3{font-size:1rem;color:var(--navy)}
+.modal-close{width:30px;height:30px;border-radius:6px;background:var(--gray-light);border:1px solid var(--border);cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center;color:var(--slate)}
+.modal-body{padding:1.5rem}
+.notif-item{display:flex;gap:.8rem;padding:.8rem 1rem;border-bottom:1px solid #f1f5f9;align-items:flex-start}
+.notif-item.unread{background:#fafbff}
+.notif-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0}
+.notif-text{font-size:.83rem;color:#334155;line-height:1.5}
+.notif-time{font-size:.72rem;color:var(--slate);margin-top:.2rem}
+.empty-state{text-align:center;padding:3rem 1rem;color:var(--slate)}
+.empty-state .icon{font-size:2.5rem;margin-bottom:.8rem;opacity:.4}
+.empty-state h4{font-size:.95rem;color:var(--navy);margin-bottom:.3rem;font-weight:600}
+.empty-state p{font-size:.82rem}
+.announcement-card{background:white;border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.2rem;margin-bottom:.8rem}
+.announcement-card h4{font-size:.92rem;font-weight:700;color:var(--navy);margin-bottom:.3rem}
+.announcement-card p{font-size:.82rem;color:var(--slate);line-height:1.6}
+.announcement-card .ann-meta{display:flex;align-items:center;gap.8rem;margin-top.6rem;font-size:.75rem;color:var(--gray)}
+.ai-box{background:linear-gradient(135deg,#eef2ff 0%,#e8f2fd 100%);border:1px solid #c7d7f4;border-radius:var(--radius-lg);padding:1rem 1.2rem;margin-bottom:1.2rem}
+.ai-box-title{font-size:.78rem;font-weight:600;color:#3730a3;margin-bottom:.4rem;display:flex;align-items:center;gap:.4rem}
+.ai-box p{font-size:.82rem;color:#4338ca;line-height:1.6}
+.perf-bar{display:flex;align-items:center;gap.75rem;margin-bottom:.7rem}
+.perf-name{font-size:.82rem;color:#334155;width:120px;flex-shrink:0}
+.perf-track{flex:1;height:8px;background:#e2e8f0;border-radius:4px;overflow:hidden}
+.perf-fill{height:100%;border-radius:4px}
+.perf-val{font-size:.78rem;font-weight:600;color:var(--navy);width:35px;text-align:right}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.three-col{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem}
+.chart-wrap{position:relative;width:100%;height:240px}
+.tab-row{display:flex;gap:.3rem;background:#f1f5f9;padding:.3rem;border-radius:8px;margin-bottom:1.2rem}
+.tab{padding:.45rem 1rem;border-radius:6px;font-size:.82rem;font-weight:500;cursor:pointer;color:var(--slate);transition:all .2s}
+.tab.active{background:white;color:var(--navy);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.request-card{background:white;border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.2rem;margin-bottom:.8rem;cursor:pointer;transition:all .2s}
+.request-card:hover{border-color:var(--blue-mid);box-shadow:0 4px 12px rgba(29,95,173,.08)}
+.request-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin-bottom:.6rem}
+.request-card-title{font-size:.9rem;font-weight:600;color:var(--navy)}
+.request-card-meta{display:flex;gap.7rem;font-size.75rem;color:var(--slate)}
+.detail-section{margin-bottom:1.2rem}
+.detail-label{font-size:.75rem;font-weight:600;color:var(--slate);text-transform:uppercase;letter-spacing:.05em;margin-bottom:.3rem}
+.detail-value{font-size:.88rem;color:#334155}
+.chip{display:inline-flex;align-items:center;gap:.3rem;padding:.22rem .65rem;border-radius:4px;font-size:.75rem;font-weight:600;border:1px solid transparent}
+.form-section-title{font-size:.82rem;font-weight:700;color:var(--slate);text-transform:uppercase;letter-spacing:.06em;margin:.5rem 0 .7rem;padding-top:.5rem;border-top:1px solid var(--border)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.rating-stars{display:flex;gap:.25rem}
+.star{font-size:1.3rem;cursor:pointer;color:#d1d5db;transition:color .15s}
+.star.filled{color:#f59e0b}
+.alert{padding:.75rem 1rem;border-radius:var(--radius);font-size:.83rem;margin-bottom:1rem;display:flex;align-items:center;gap.6rem}
+.alert-success{background:var(--green-light);color:#15803d;border:1px solid #bbf7d0}
+.alert-info{background:var(--blue-light);color:var(--blue);border:1px solid #bfdbfe}
+.alert-warning{background:var(--amber-light);color:#92400e;border:1px solid #fcd34d}
+.alert-danger{background:var(--red-light);color:#b91c1c;border:1px solid #fecaca}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+<script>
+const {useState,useEffect,useRef,useCallback}=React;
+const h=React.createElement;
+
+// ── SEED DATA ──────────────────────────────────────────────────────────────
+const DEPTS=[
+  {id:1,name:'Infrastructure',color:'#1d5fad',sub:['Roads','Utilities','Waste Management'],icon:'🏗️'},
+  {id:2,name:'Permits & Licensing',color:'#7c3aed',sub:['Construction','Events','Business Permits'],icon:'📋'},
+  {id:3,name:'Public Safety',color:'#dc2626',sub:['Emergency Reporting','Incident Tracking'],icon:'🚨'},
+];
+const CATS=['Roads','Utilities','Waste Management','Construction','Events','Business Permits','Emergency Reporting','Incident Tracking'];
+const PRIORITIES=['Low','Medium','High','Emergency'];
+const STATUSES=['Submitted','Under Review','Assigned','In Progress','Resolved','Rejected','Closed'];
+const ROLES=['resident','staff','manager','admin'];
+
+const USERS=[
+  {id:1,name:'Sarah Johnson',email:'sarah@city.gov',role:'admin',dept:null,avatar:'SJ',color:'#1d5fad'},
+  {id:2,name:'Ahmed Raza',email:'ahmed@city.gov',role:'manager',dept:1,avatar:'AR',color:'#7c3aed'},
+  {id:3,name:'Maria Garcia',email:'maria@city.gov',role:'staff',dept:1,avatar:'MG',color:'#16a34a'},
+  {id:4,name:'David Kim',email:'david@city.gov',role:'staff',dept:2,avatar:'DK',color:'#d97706'},
+  {id:5,name:'Emma Wilson',email:'emma@city.gov',role:'staff',dept:3,avatar:'EW',color:'#dc2626'},
+  {id:6,name:'John Citizen',email:'john@gmail.com',role:'resident',dept:null,avatar:'JC',color:'#0f2744'},
+  {id:7,name:'Fatima Sheikh',email:'fatima@gmail.com',role:'resident',dept:null,avatar:'FS',color:'#7c3aed'},
+];
+
+const REQUESTS_SEED=[
+  {id:'REQ-001',title:'Pothole on Main Street causing accidents',desc:'Large pothole near the intersection of Main St and Park Ave. Multiple vehicles have been damaged. Needs urgent repair.',dept:1,cat:'Roads',priority:'High',status:'In Progress',location:'Main St & Park Ave',createdBy:6,assignedTo:3,sla:72,created:'2026-05-10',updated:'2026-05-12',timeline:[
+    {status:'Submitted',time:'2026-05-10 09:00',note:'Request submitted by resident'},
+    {status:'Under Review',time:'2026-05-10 14:00',note:'Assigned to Infrastructure dept'},
+    {status:'Assigned',time:'2026-05-11 09:00',note:'Assigned to Maria Garcia'},
+    {status:'In Progress',time:'2026-05-12 08:00',note:'Team dispatched to location'},
+  ],notes:[{author:'Maria Garcia',text:'Road crew inspected. Repair scheduled for tomorrow morning.',time:'2026-05-12 10:00'}],rating:null},
+  {id:'REQ-002',title:'Street light not working for 2 weeks',desc:'The street light at 45 Oak Avenue has been out for two weeks. The area is very dark at night and feels unsafe.',dept:1,cat:'Utilities',priority:'Medium',status:'Assigned',location:'45 Oak Avenue',createdBy:7,assignedTo:3,sla:48,created:'2026-05-08',updated:'2026-05-11',timeline:[
+    {status:'Submitted',time:'2026-05-08 11:00',note:'Request submitted'},
+    {status:'Under Review',time:'2026-05-09 09:00',note:'Infrastructure team reviewing'},
+    {status:'Assigned',time:'2026-05-11 10:00',note:'Assigned to Maria Garcia'},
+  ],notes:[],rating:null},
+  {id:'REQ-003',title:'Business permit application - Cafe opening',desc:'Applying for business permit to open a coffee shop at 123 Commerce Street. All documents are attached.',dept:2,cat:'Business Permits',priority:'Low',status:'Under Review',location:'123 Commerce St',createdBy:6,assignedTo:4,sla:120,created:'2026-05-09',updated:'2026-05-10',timeline:[
+    {status:'Submitted',time:'2026-05-09 15:00',note:'Application submitted'},
+    {status:'Under Review',time:'2026-05-10 09:00',note:'Under review by Permits dept'},
+  ],notes:[{author:'David Kim',text:'Application documents look complete. Background check in progress.',time:'2026-05-10 11:00'}],rating:null},
+  {id:'REQ-004',title:'Suspicious activity near school',desc:'Group of individuals behaving suspiciously near Maple Elementary School. Children leaving at 3pm.',dept:3,cat:'Incident Tracking',priority:'Emergency',status:'Resolved',location:'Maple Elementary School',createdBy:7,assignedTo:5,sla:4,created:'2026-05-07',updated:'2026-05-07',timeline:[
+    {status:'Submitted',time:'2026-05-07 14:30',note:'Emergency report submitted'},
+    {status:'Assigned',time:'2026-05-07 14:32',note:'Assigned to Emma Wilson - Emergency Protocol'},
+    {status:'In Progress',time:'2026-05-07 14:45',note:'Officers dispatched'},
+    {status:'Resolved',time:'2026-05-07 16:00',note:'Situation assessed and resolved. No threat identified.'},
+  ],notes:[],rating:5},
+  {id:'REQ-005',title:'Waste collection missed this week',desc:'Garbage has not been collected from Elm Street for the past 10 days. Bins are overflowing.',dept:1,cat:'Waste Management',priority:'Medium',status:'Submitted',location:'Elm Street Block 4',createdBy:6,assignedTo:null,sla:24,created:'2026-05-13',updated:'2026-05-13',timeline:[
+    {status:'Submitted',time:'2026-05-13 08:00',note:'Request submitted by resident'},
+  ],notes:[],rating:null},
+  {id:'REQ-006',title:'Construction permit for home extension',desc:'Requesting permit to build a 20sqm home extension at the back of property. Architectural drawings attached.',dept:2,cat:'Construction',priority:'Low',status:'Resolved',location:'78 Birch Lane',createdBy:7,assignedTo:4,sla:168,created:'2026-04-28',updated:'2026-05-05',timeline:[
+    {status:'Submitted',time:'2026-04-28 10:00',note:'Permit application submitted'},
+    {status:'Under Review',time:'2026-04-29 09:00',note:'Under review'},
+    {status:'Assigned',time:'2026-04-30 11:00',note:'Assigned to David Kim'},
+    {status:'In Progress',time:'2026-05-02 09:00',note:'Site inspection scheduled'},
+    {status:'Resolved',time:'2026-05-05 14:00',note:'Permit approved and issued'},
+  ],notes:[],rating:4},
+];
+
+const ANNOUNCEMENTS=[
+  {id:1,title:'Water Maintenance Scheduled – 15 May 2026',body:'Planned water supply interruption on 15 May from 10am–4pm affecting North District. Please store water in advance.',date:'2026-05-12',priority:'High',author:'Dept of Infrastructure'},
+  {id:2,title:'Community Forum – Smart City Feedback Session',body:'Join us on 20 May 2026 at City Hall to share your experience with city services. All residents welcome.',date:'2026-05-10',priority:'Medium',author:'City Administration'},
+  {id:3,title:'New Feature: Mobile Request Tracking',body:'Residents can now track their service requests in real-time through the CivConnect mobile app, now available on all platforms.',date:'2026-05-08',priority:'Low',author:'City Tech Team'},
+];
+
+function aiClassify(title,desc){
+  const text=(title+' '+desc).toLowerCase();
+  let dept=1,cat='Roads',priority='Medium',summary='';
+  if(/fire|explosion|danger|emergency|urgent|threat|suspicious|crime|police|accident/.test(text)){dept=3;cat='Emergency Reporting';priority='Emergency';}
+  else if(/road|pothole|street|pavement|traffic|bridge/.test(text)){dept=1;cat='Roads';priority=text.includes('accident')||text.includes('dangerous')?'High':'Medium';}
+  else if(/light|electricity|power|water|sewage|utility|gas/.test(text)){dept=1;cat='Utilities';priority='Medium';}
+  else if(/garbage|waste|trash|bin|collection|rubbish/.test(text)){dept=1;cat='Waste Management';priority='Low';}
+  else if(/permit|license|business|shop|cafe|restaurant|construction|build|extension/.test(text)){dept=2;cat=text.includes('business')||text.includes('shop')||text.includes('restaurant')||text.includes('cafe')?'Business Permits':'Construction';priority='Low';}
+  else if(/event|festival|parade|gathering/.test(text)){dept=2;cat='Events';priority='Medium';}
+  summary=`This appears to be a ${priority.toLowerCase()} priority ${cat.toLowerCase()} request for the Department of ${DEPTS.find(d=>d.id===dept).name}. Immediate attention ${priority==='Emergency'?'required':'recommended'} within standard SLA.`;
+  return{dept,cat,priority,summary};
+}
+
+function getPriorityBadge(p){
+  const map={Low:'badge-gray',Medium:'badge-blue',High:'badge-amber',Emergency:'badge-red'};
+  return h('span',{className:`badge ${map[p]||'badge-gray'}`},p);
+}
+function getStatusBadge(s){
+  const map={Submitted:'badge-gray','Under Review':'badge-blue',Assigned:'badge-navy','In Progress':'badge-amber',Resolved:'badge-green',Rejected:'badge-red',Closed:'badge-gray'};
+  return h('span',{className:`badge ${map[s]||'badge-gray'}`},s);
+}
+function fmtDate(d){return new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}
+function initials(name){return name.split(' ').map(n=>n[0]).join('').slice(0,2).toUpperCase()}
+
+// ── COMPONENTS ─────────────────────────────────────────────────────────────
+function Avatar({user,size=''}){
+  return h('div',{className:`avatar avatar${size}`,style:{background:user.color+'22',color:user.color,border:`2px solid ${user.color}44`}},user.avatar||initials(user.name));
+}
+
+function Topbar({title,sub,user,onNotif,notifCount}){
+  return h('div',{className:'topbar'},[
+    h('div',{key:'t'},[ h('div',{key:'tt',className:'topbar-title'},title), sub&&h('div',{key:'ts',className:'topbar-sub'},sub) ]),
+    h('div',{key:'r',className:'topbar-right'},[
+      h('button',{key:'n',className:'notif-btn',onClick:onNotif,title:'Notifications'},[
+        '🔔', notifCount>0&&h('span',{key:'d',className:'notif-dot'})
+      ]),
+      h(Avatar,{key:'a',user,size:'-sm'}),
+    ]),
+  ]);
+}
+
+function Sidebar({role,active,onNav,user,onLogout}){
+  const links={
+    resident:[
+      {label:'Main',items:[
+        {id:'dashboard',icon:'🏠',label:'Dashboard'},
+        {id:'submit',icon:'➕',label:'Submit Request'},
+        {id:'requests',icon:'📋',label:'My Requests'},
+        {id:'announcements',icon:'📢',label:'Announcements'},
+        {id:'profile',icon:'👤',label:'Profile'},
+      ]},
+    ],
+    staff:[
+      {label:'Main',items:[
+        {id:'dashboard',icon:'🏠',label:'Dashboard'},
+        {id:'requests',icon:'📋',label:'Assigned Requests'},
+        {id:'profile',icon:'👤',label:'Profile'},
+      ]},
+    ],
+    manager:[
+      {label:'Main',items:[
+        {id:'dashboard',icon:'🏠',label:'Dashboard'},
+        {id:'requests',icon:'📋',label:'Department Requests'},
+        {id:'analytics',icon:'📊',label:'Analytics'},
+        {id:'profile',icon:'👤',label:'Profile'},
+      ]},
+    ],
+    admin:[
+      {label:'Overview',items:[
+        {id:'dashboard',icon:'🏠',label:'Dashboard'},
+        {id:'analytics',icon:'📊',label:'Analytics'},
+      ]},
+      {label:'Manage',items:[
+        {id:'requests',icon:'📋',label:'All Requests'},
+        {id:'users',icon:'👥',label:'Users'},
+        {id:'departments',icon:'🏢',label:'Departments'},
+        {id:'categories',icon:'🏷️',label:'Categories'},
+        {id:'announcements',icon:'📢',label:'Announcements'},
+      ]},
+    ],
+  };
+  const sections=links[role]||[];
+  return h('div',{className:'sidebar'},[
+    h('div',{key:'logo',className:'sidebar-logo'},[
+      h('div',{key:'i',className:'sidebar-logo-icon'},'C'),
+      h('span',{key:'t'},'CivConnect'),
+    ]),
+    ...sections.map((sec,si)=>
+      h('div',{key:si,className:'sidebar-section'},[
+        h('div',{key:'l',className:'sidebar-section-label'},sec.label),
+        ...sec.items.map(item=>
+          h('div',{key:item.id,className:`nav-item${active===item.id?' active':''}`,onClick:()=>onNav(item.id)},[
+            h('span',{key:'i',className:'nav-icon'},item.icon),
+            h('span',{key:'l'},item.label),
+          ])
+        ),
+      ])
+    ),
+    h('div',{key:'user',className:'sidebar-user'},[
+      h('div',{key:'info',className:'sidebar-user-info'},[
+        h(Avatar,{key:'a',user}),
+        h('div',{key:'t'},[
+          h('div',{key:'n',className:'sidebar-user-name'},user.name.split(' ')[0]),
+          h('div',{key:'r',className:'sidebar-user-role'},user.role.charAt(0).toUpperCase()+user.role.slice(1)),
+        ]),
+      ]),
+      h('button',{key:'lo',className:'logout-btn',onClick:onLogout},'Sign Out'),
+    ]),
+  ]);
+}
+
+// ── LANDING PAGE ──
+function Landing({onLogin,onRegister}){
+  return h('div',{className:'landing'},[
+    h('nav',{key:'nav',className:'land-nav'},[
+      h('div',{key:'logo',className:'land-logo'},[
+        h('div',{key:'i',className:'land-logo-icon'},'C'),
+        h('span',{key:'t'},'CivConnect'),
+      ]),
+      h('div',{key:'links',className:'land-nav-links'},[
+        h('span',{key:'a'},'Features'), h('span',{key:'b'},'Departments'), h('span',{key:'c'},'How It Works'),
+      ]),
+      h('div',{key:'btns',className:'land-btns'},[
+        h('button',{key:'l',className:'btn-outline',onClick:onLogin},'Sign In'),
+        h('button',{key:'r',className:'btn-primary',onClick:onRegister},'Register'),
+      ]),
+    ]),
+    h('section',{key:'hero',className:'hero'},[
+      h('div',{key:'badge',className:'hero-badge'},[h('span',{key:'dot',style:{color:'#60a5fa'}},'⚡'),'Smart City Portal 2026']),
+      h('h1',{key:'h1'},[`Connecting `,h('span',{key:'s'},'Citizens'),' with City Services']),
+      h('p',{key:'p'},'Submit requests, track progress, and stay informed. CivConnect bridges residents with all city departments in one intelligent platform.'),
+      h('div',{key:'ctas',className:'hero-ctas'},[
+        h('button',{key:'r',className:'btn-hero btn-hero-primary',onClick:onRegister},'Get Started Free'),
+        h('button',{key:'l',className:'btn-hero btn-hero-outline',onClick:onLogin},'Sign In to Portal'),
+      ]),
+      h('div',{key:'stats',className:'stats-bar'},[
+        {n:'500K+',l:'Residents Served'},{n:'3',l:'Departments'},{n:'98%',l:'Satisfaction'},{n:'24/7',l:'Service Tracking'},
+      ].map((s,i)=>h('div',{key:i,className:'stat-item'},[
+        h('div',{key:'n',className:'num'},s.n), h('div',{key:'l',className:'lbl'},s.l),
+      ]))),
+    ]),
+    h('section',{key:'features',className:'land-section'},[
+      h('div',{key:'tag',className:'section-tag'},'Features'),
+      h('h2',{key:'title',className:'section-title'},'Everything you need'),
+      h('p',{key:'sub',className:'section-sub'},'A complete platform for managing city services from submission to resolution.'),
+      h('div',{key:'grid',className:'features-grid'},[
+        {icon:'📍',color:'#eff6ff',title:'Real-time Tracking',desc:'Track your request status live with detailed timeline updates at every step.'},
+        {icon:'🤖',color:'#f5f3ff',title:'AI Classification',desc:'Smart AI auto-categorizes and routes your request to the right department instantly.'},
+        {icon:'📊',color:'#f0fdf4',title:'Analytics Dashboard',desc:'Comprehensive city-wide analytics with SLA monitoring and performance metrics.'},
+        {icon:'🔔',color:'#fff7ed',title:'Instant Notifications',desc:'Get notified when your request is updated, assigned, or resolved.'},
+        {icon:'🔒',color:'#fef2f2',title:'Secure & Private',desc:'JWT authentication, role-based access, and encrypted data storage.'},
+        {icon:'📱',color:'#ecfdf5',title:'Mobile Friendly',desc:'Fully responsive design works seamlessly on any device.'},
+      ].map((f,i)=>h('div',{key:i,className:'feature-card'},[
+        h('div',{key:'icon',className:'feature-icon',style:{background:f.color}},f.icon),
+        h('h4',{key:'title'},f.title),
+        h('p',{key:'desc'},f.desc),
+      ]))),
+    ]),
+    h('section',{key:'depts',className:'land-section',style:{background:'#f8fafc'}},[
+      h('div',{key:'tag',className:'section-tag'},'Departments'),
+      h('h2',{key:'title',className:'section-title'},'Three departments, one platform'),
+      h('div',{key:'grid',className:'depts-grid'},[
+        {name:'Infrastructure',desc:'Roads, utilities, waste management and all city physical infrastructure needs.',color:'linear-gradient(135deg,#1d5fad,#0f2744)',tags:['Roads','Utilities','Waste Mgmt']},
+        {name:'Permits & Licensing',desc:'Construction permits, business licenses, event registrations and approvals.',color:'linear-gradient(135deg,#7c3aed,#4c1d95)',tags:['Construction','Events','Business']},
+        {name:'Public Safety',desc:'Emergency reporting, incident tracking, and rapid response coordination.',color:'linear-gradient(135deg,#dc2626,#991b1b)',tags:['Emergency','Incidents']},
+      ].map((d,i)=>h('div',{key:i,className:'dept-card',style:{background:d.color}},[
+        h('h3',{key:'n'},d.name),
+        h('p',{key:'d'},d.desc),
+        h('div',{key:'tags',className:'dept-tags'},d.tags.map((t,j)=>h('span',{key:j,className:'dept-tag'},t))),
+      ]))),
+    ]),
+    h('section',{key:'steps',className:'land-section'},[
+      h('div',{key:'tag',className:'section-tag'},'How It Works'),
+      h('h2',{key:'title',className:'section-title'},'Four simple steps'),
+      h('div',{key:'steps',className:'steps'},[
+        {n:'1',title:'Register & Login',desc:'Create your account with email verification and OTP confirmation.'},
+        {n:'2',title:'Submit Request',desc:'Describe your issue. Our AI will auto-categorize and route it.'},
+        {n:'3',title:'Track Progress',desc:'Follow your request through each stage with real-time updates.'},
+        {n:'4',title:'Rate & Close',desc:'Once resolved, rate the service and help us improve.'},
+      ].map((s,i)=>h('div',{key:i,className:'step'},[
+        h('div',{key:'n',className:'step-num'},s.n),
+        h('h4',{key:'t'},s.title),
+        h('p',{key:'d'},s.desc),
+      ]))),
+    ]),
+    h('footer',{key:'footer',className:'land-footer'},'© 2026 CivConnect | AUREX AI Web Development Competition | Bahria University'),
+  ]);
+}
+
+// ── LOGIN ──
+function LoginPage({onLogin,onRegister}){
+  const [form,setForm]=useState({email:'',pass:'',role:'resident'});
+  const [err,setErr]=useState('');
+  const demos=[
+    {label:'Admin',role:'admin',email:'sarah@city.gov'},
+    {label:'Manager',role:'manager',email:'ahmed@city.gov'},
+    {label:'Staff',role:'staff',email:'maria@city.gov'},
+    {label:'Resident',role:'resident',email:'john@gmail.com'},
+  ];
+  function handleLogin(){
+    const u=USERS.find(u=>u.email===form.email);
+    if(!u){setErr('No account found with this email.');return;}
+    if(form.role!==u.role){setErr(`This account is a ${u.role}. Please select the correct role.`);return;}
+    setErr('');
+    onLogin(u);
+  }
+  return h('div',{className:'auth-wrap'},[
+    h('div',{key:'card',className:'auth-card'},[
+      h('div',{key:'logo',className:'auth-logo'},[
+        h('div',{key:'i',className:'auth-logo-icon'},'C'),
+        h('span',{key:'t'},'CivConnect'),
+      ]),
+      h('h2',{key:'title',className:'auth-title'},'Welcome back'),
+      h('p',{key:'sub',className:'auth-sub'},'Sign in to your city services account'),
+      err&&h('div',{key:'err',className:'alert alert-danger',style:{marginBottom:'1rem'}},err),
+      h('div',{key:'demos',style:{background:'#f8fafc',border:'1px solid #e2e8f0',borderRadius:'8px',padding:'0.75rem',marginBottom:'1rem'}},[
+        h('p',{key:'l',style:{fontSize:'.75rem',color:'#64748b',marginBottom:'.4rem',fontWeight:600}},'Quick Demo Login:'),
+        h('div',{key:'btns',style:{display:'flex',gap:'.4rem',flexWrap:'wrap'}},
+          demos.map((d,i)=>h('button',{key:i,className:'btn-sm btn-ghost',style:{fontSize:'.72rem'},onClick:()=>setForm({email:d.email,pass:'demo',role:d.role})},d.label))
+        ),
+      ]),
+      h('div',{key:'rg',className:'form-group'},[
+        h('label',{key:'l',className:'form-label'},'Role'),
+        h('div',{key:'tabs',className:'role-tabs'},
+          ROLES.map(r=>h('div',{key:r,className:`role-tab${form.role===r?' active':''}`,onClick:()=>setForm({...form,role:r})},r.charAt(0).toUpperCase()+r.slice(1)))
+        ),
+      ]),
+      h('div',{key:'eg',className:'form-group'},[
+        h('label',{key:'l',className:'form-label'},'Email'),
+        h('input',{key:'i',className:'form-input',type:'email',placeholder:'your@email.com',value:form.email,onChange:e=>setForm({...form,email:e.target.value})}),
+      ]),
+      h('div',{key:'pg',className:'form-group'},[
+        h('label',{key:'l',className:'form-label'},'Password'),
+        h('input',{key:'i',className:'form-input',type:'password',placeholder:'Enter password',value:form.pass,onChange:e=>setForm({...form,pass:e.target.value})}),
+      ]),
+      h('button',{key:'btn',className:'btn-full',onClick:handleLogin},'Sign In'),
+      h('div',{key:'sw',className:'auth-switch'},[
+        "Don't have an account? ",h('span',{key:'s',onClick:onRegister},'Register'),
+      ]),
+    ]),
+  ]);
+}
+
+// ── REGISTER ──
+function RegisterPage({onRegister,onLogin}){
+  const [step,setStep]=useState(1);
+  const [form,setForm]=useState({name:'',email:'',pass:'',role:'resident',phone:'',otp:''});
+  const [otpVals,setOtpVals]=useState(['','','','','','']);
+  function handleSubmit(){
+    if(step===1){setStep(2);return;}
+    const newUser={id:Date.now(),name:form.name,email:form.email,role:form.role,avatar:initials(form.name),color:'#'+Math.floor(Math.random()*0x1000000).toString(16).padStart(6,'0')};
+    onRegister(newUser);
+  }
+  return h('div',{className:'auth-wrap'},[
+    h('div',{key:'card',className:'auth-card'},[
+      h('div',{key:'logo',className:'auth-logo'},[
+        h('div',{key:'i',className:'auth-logo-icon'},'C'),
+        h('span',{key:'t'},'CivConnect'),
+      ]),
+      step===1?h('div',{key:'s1'},[
+        h('h2',{key:'t',className:'auth-title'},'Create account'),
+        h('p',{key:'s',className:'auth-sub'},'Join 500,000+ residents on CivConnect'),
+        h('div',{key:'rg',className:'form-group'},[
+          h('label',{key:'l',className:'form-label'},'I am a'),
+          h('div',{key:'tabs',className:'role-tabs'},
+            ['resident','staff','manager','admin'].map(r=>h('div',{key:r,className:`role-tab${form.role===r?' active':''}`,onClick:()=>setForm({...form,role:r})},r.charAt(0).toUpperCase()+r.slice(1)))
+          ),
+        ]),
+        h('div',{key:'ng',className:'form-group'},[
+          h('label',{key:'l',className:'form-label'},'Full Name'),
+          h('input',{key:'i',className:'form-input',placeholder:'John Smith',value:form.name,onChange:e=>setForm({...form,name:e.target.value})}),
+        ]),
+        h('div',{key:'eg',className:'form-group'},[
+          h('label',{key:'l',className:'form-label'},'Email Address'),
+          h('input',{key:'i',className:'form-input',type:'email',placeholder:'john@gmail.com',value:form.email,onChange:e=>setForm({...form,email:e.target.value})}),
+        ]),
+        h('div',{key:'pg',className:'form-group'},[
+          h('label',{key:'l',className:'form-label'},'Password'),
+          h('input',{key:'i',className:'form-input',type:'password',placeholder:'Min 8 characters',value:form.pass,onChange:e=>setForm({...form,pass:e.target.value})}),
+        ]),
+        h('button',{key:'btn',className:'btn-full',onClick:handleSubmit},'Send OTP Verification'),
+      ]):h('div',{key:'s2'},[
+        h('h2',{key:'t',className:'auth-title'},'Verify your email'),
+        h('p',{key:'s',className:'auth-sub'},`We sent a 6-digit code to ${form.email}`),
+        h('div',{key:'otp',className:'otp-inputs'},
+          otpVals.map((v,i)=>h('input',{key:i,className:'otp-input',maxLength:1,value:v,onChange:e=>{const nv=[...otpVals];nv[i]=e.target.value;setOtpVals(nv);}}))
+        ),
+        h('div',{key:'hint',className:'alert alert-info',style:{fontSize:'.8rem'}},'Demo: Enter any 6 digits to verify'),
+        h('button',{key:'btn',className:'btn-full',onClick:handleSubmit},'Verify & Create Account'),
+        h('button',{key:'back',style:{width:'100%',padding:'.7rem',marginTop:'.7rem',background:'transparent',border:'1px solid #e2e8f0',borderRadius:'8px',cursor:'pointer',color:'#64748b',fontFamily:'inherit',fontSize:'.85rem'},onClick:()=>setStep(1)},'← Back'),
+      ]),
+      h('div',{key:'sw',className:'auth-switch'},['Already have an account? ',h('span',{key:'s',onClick:onLogin},'Sign In')]),
+    ]),
+  ]);
+}
+
+// ── RESIDENT DASHBOARD ──
+function ResidentDashboard({user,requests,announcements,onNav,onViewReq}){
+  const myReqs=requests.filter(r=>r.createdBy===user.id);
+  const counts={total:myReqs.length,active:myReqs.filter(r=>!['Resolved','Closed','Rejected'].includes(r.status)).length,resolved:myReqs.filter(r=>r.status==='Resolved').length,emergency:myReqs.filter(r=>r.priority==='Emergency').length};
+  return h('div',{className:'page'},[
+    h('div',{key:'header',className:'page-header'},[
+      h('h2',{key:'h'},`Welcome back, ${user.name.split(' ')[0]}! 👋`),
+      h('p',{key:'p'},'Here\'s an overview of your service requests and city updates.'),
+    ]),
+    h('div',{key:'cards',className:'cards-grid'},[
+      {label:'Total Requests',value:counts.total,icon:'📋',color:'#eff6ff'},{label:'Active',value:counts.active,icon:'⏳',color:'#fff7ed'},{label:'Resolved',value:counts.resolved,icon:'✅',color:'#f0fdf4'},{label:'Emergency',value:counts.emergency,icon:'🚨',color:'#fef2f2'},
+    ].map((c,i)=>h('div',{key:i,className:'stat-card'},[
+      h('div',{key:'icon',className:'icon-wrap',style:{background:c.color}},c.icon),
+      h('div',{key:'val',className:'value'},c.value),
+      h('div',{key:'lbl',className:'label'},c.label),
+    ]))),
+    announcements.length>0&&h('div',{key:'ann',className:'alert alert-info',style:{marginBottom:'1rem',cursor:'pointer'},onClick:()=>onNav('announcements')},[
+      h('span',{key:'i'},'📢 '),
+      h('span',{key:'t',style:{fontWeight:600}},announcements[0].title),
+      h('span',{key:'s',style:{marginLeft:'auto',fontSize:'.75rem',color:'#1d5fad'}},`+${announcements.length} announcements →`),
+    ]),
+    h('div',{key:'two',className:'two-col',style:{gap:'1.2rem',alignItems:'start'}},[
+      h('div',{key:'recent',className:'card'},[
+        h('div',{key:'hd',className:'card-header'},[
+          h('span',{key:'t',className:'card-title'},'Recent Requests'),
+          h('button',{key:'btn',className:'btn-sm btn-blue',onClick:()=>onNav('requests')},'View All'),
+        ]),
+        myReqs.length===0?h('div',{key:'empty',className:'empty-state'},[
+          h('div',{key:'i',className:'icon'},'📭'),
+          h('h4',{key:'h'},'No requests yet'),
+          h('p',{key:'p'},'Submit your first service request'),
+          h('button',{key:'btn',className:'btn-sm btn-blue',style:{marginTop:'.8rem'},onClick:()=>onNav('submit')},'Submit Request'),
+        ]):h('div',{key:'list'},myReqs.slice(0,3).map((r,i)=>h('div',{key:i,className:'request-card',onClick:()=>onViewReq(r)},[
+          h('div',{key:'top',className:'request-card-top'},[
+            h('div',{key:'l'},[
+              h('div',{key:'id',style:{fontSize:'.72rem',color:'#94a3b8',marginBottom:'.15rem'}},r.id),
+              h('div',{key:'t',className:'request-card-title'},r.title),
+            ]),
+            h('div',{key:'r',style:{display:'flex',flexDirection:'column',alignItems:'flex-end',gap:'.3rem'}},[
+              getStatusBadge(r.status), getPriorityBadge(r.priority),
+            ]),
+          ]),
+          h('div',{key:'meta',style:{display:'flex',gap:'.8rem',fontSize:'.75rem',color:'#94a3b8'}},[
+            h('span',{key:'d'},DEPTS.find(d=>d.id===r.dept)?.name),
+            h('span',{key:'dt'},'·'),
+            h('span',{key:'c'},fmtDate(r.created)),
+          ]),
+        ]))),
+      ]),
+      h('div',{key:'quick',style:{display:'flex',flexDirection:'column',gap:'1rem'}},[
+        h('div',{key:'submit',className:'card'},[
+          h('div',{key:'hd',className:'card-header'},h('span',{key:'t',className:'card-title'},'Quick Actions')),
+          h('div',{key:'body',className:'card-body',style:{display:'flex',flexDirection:'column',gap:'.6rem'}},[
+            h('button',{key:'s',className:'btn-full',style:{borderRadius:'8px'},onClick:()=>onNav('submit')},'➕ Submit New Request'),
+            h('button',{key:'r',className:'btn-full',style:{background:'#f1f5f9',color:'#0f2744',borderRadius:'8px'},onClick:()=>onNav('requests')},'📋 Track My Requests'),
+          ]),
+        ]),
+        h('div',{key:'ann',className:'card'},[
+          h('div',{key:'hd',className:'card-header'},[
+            h('span',{key:'t',className:'card-title'},'Announcements'),
+          ]),
+          h('div',{key:'body'},announcements.slice(0,2).map((a,i)=>h('div',{key:i,style:{padding:'.75rem 1rem',borderBottom:i<1?'1px solid #f1f5f9':'none'}},[
+            h('div',{key:'t',style:{fontSize:'.83rem',fontWeight:600,color:'#0f2744',marginBottom:'.2rem'}},a.title),
+            h('div',{key:'d',style:{fontSize:'.75rem',color:'#64748b'}},fmtDate(a.date)),
+          ]))),
+        ]),
+      ]),
+    ]),
+  ]);
+}
+
+// ── SUBMIT REQUEST ──
+function SubmitRequest({user,onSubmit}){
+  const [form,setForm]=useState({title:'',desc:'',dept:'1',cat:'Roads',priority:'Medium',location:''});
+  const [ai,setAi]=useState(null);
+  const [submitted,setSubmitted]=useState(false);
+  function classify(){
+    if(!form.title)return;
+    const result=aiClassify(form.title,form.desc);
+    setAi(result);
+    setForm({...form,dept:String(result.dept),cat:result.cat,priority:result.priority});
+  }
+  function handleSubmit(){
+    const req={id:`REQ-${String(Date.now()).slice(-3)}`,title:form.title,desc:form.desc,dept:parseInt(form.dept),cat:form.cat,priority:form.priority,status:'Submitted',location:form.location,createdBy:user.id,assignedTo:null,sla:form.priority==='Emergency'?4:form.priority==='High'?24:48,created:new Date().toISOString().split('T')[0],updated:new Date().toISOString().split('T')[0],timeline:[{status:'Submitted',time:new Date().toLocaleString(),note:'Request submitted by resident'}],notes:[],rating:null};
+    onSubmit(req);
+    setSubmitted(true);
+  }
+  if(submitted)return h('div',{className:'page'},[
+    h('div',{key:'s',style:{maxWidth:480,margin:'3rem auto',textAlign:'center'}},[
+      h('div',{key:'i',style:{fontSize:'3rem',marginBottom:'1rem'}},'✅'),
+      h('h2',{key:'h',style:{color:'#0f2744',marginBottom:'.5rem'}},'Request Submitted!'),
+      h('p',{key:'p',style:{color:'#64748b',marginBottom:'1.5rem'}},'Your request has been submitted and will be reviewed by the relevant department.'),
+      h('button',{key:'btn',className:'btn-full',style:{maxWidth:240,margin:'0 auto'},onClick:()=>setSubmitted(false)},'Submit Another Request'),
+    ]),
+  ]);
+  return h('div',{className:'page'},[
+    h('div',{key:'header',className:'page-header'},[
+      h('h2',{key:'h'},'Submit Service Request'),
+      h('p',{key:'p'},'Describe your issue and our AI will help route it to the right department.'),
+    ]),
+    h('div',{key:'wrap',style:{maxWidth:640}},[
+      h('div',{key:'t',className:'form-group'},[
+        h('label',{key:'l',className:'form-label'},'Request Title *'),
+        h('input',{key:'i',className:'form-input',placeholder:'Brief description of the issue...',value:form.title,onChange:e=>setForm({...form,title:e.target.value})}),
+      ]),
+      h('div',{key:'d',className:'form-group'},[
+        h('label',{key:'l',className:'form-label'},'Description *'),
+        h('textarea',{key:'ta',className:'form-textarea',placeholder:'Provide detailed information about the issue, location, and any relevant context...',value:form.desc,onChange:e=>setForm({...form,desc:e.target.value})}),
+      ]),
+      h('button',{key:'ai',className:'btn-sm',style:{background:'#eef2ff',color:'#4338ca',border:'1px solid #c7d7f4',marginBottom:'1rem',padding:'.5rem 1rem',borderRadius:'8px',fontSize:'.83rem',fontWeight:600,cursor:'pointer'},onClick:classify},'🤖 AI Auto-Classify'),
+      ai&&h('div',{key:'aibox',className:'ai-box'},[
+        h('div',{key:'t',className:'ai-box-title'},[h('span',{key:'i'},'🤖'),'AI Classification Result']),
+        h('p',{key:'p'},ai.summary),
+        h('div',{key:'tags',style:{display:'flex',gap:'.5rem',marginTop:'.5rem'}},[ h('span',{key:'c',className:'badge badge-blue'},ai.cat), h('span',{key:'p',className:'badge badge-amber'},ai.priority) ]),
+      ]),
+      h('div',{key:'row1',className:'form-row'},[
+        h('div',{key:'dept',className:'form-group'},[
+          h('label',{key:'l',className:'form-label'},'Department *'),
+          h('select',{key:'s',className:'form-select',value:form.dept,onChange:e=>setForm({...form,dept:e.target.value})},
+            DEPTS.map(d=>h('option',{key:d.id,value:d.id},d.name))
+          ),
+        ]),
+        h('div',{key:'cat',className:'form-group'},[
+          h('label',{key:'l',className:'form-label'},'Category *'),
+          h('select',{key:'s',className:'form-select',value:form.cat,onChange:e=>setForm({...form,cat:e.target.value})},
+            CATS.map(c=>h('option',{key:c,value:c},c))
+          ),
+        ]),
+      ]),
+      h('div',{key:'row2',className:'form-row'},[
+        h('div',{key:'prio',className:'form-group'},[
+          h('label',{key:'l',className:'form-label'},'Priority *'),
+          h('select',{key:'s',className:'form-select',value:form.priority,onChange:e=>setForm({...form,priority:e.target.value})},
+            PRIORITIES.map(p=>h('option',{key:p,value:p},p))
+          ),
+        ]),
+        h('div',{key:'loc',className:'form-group'},[
+          h('label',{key:'l',className:'form-label'},'Location'),
+          h('input',{key:'i',className:'form-input',placeholder:'Street address or landmark',value:form.location,onChange:e=>setForm({...form,location:e.target.value})}),
+        ]),
+      ]),
+      h('button',{key:'btn',className:'btn-full',onClick:handleSubmit,disabled:!form.title||!form.desc},'Submit Request →'),
+    ]),
+  ]);
+}
+
+// ── MY REQUESTS ──
+function MyRequests({user,requests,onViewReq}){
+  const [filter,setFilter]=useState({status:'All',priority:'All',search:''});
+  let reqs=requests.filter(r=>user.role==='resident'?r.createdBy===user.id:user.role==='staff'?r.assignedTo===user.id:true);
+  if(filter.status!=='All')reqs=reqs.filter(r=>r.status===filter.status);
+  if(filter.priority!=='All')reqs=reqs.filter(r=>r.priority===filter.priority);
+  if(filter.search)reqs=reqs.filter(r=>r.title.toLowerCase().includes(filter.search.toLowerCase())||r.id.includes(filter.search));
+  return h('div',{className:'page'},[
+    h('div',{key:'hd',className:'page-header'},[
+      h('h2',{key:'h'},user.role==='resident'?'My Requests':'Assigned Requests'),
+      h('p',{key:'p'},`${reqs.length} request${reqs.length!==1?'s':''} found`),
+    ]),
+    h('div',{key:'filters',className:'filter-row'},[
+      h('input',{key:'s',className:'search-input',placeholder:'Search by title or ID...',value:filter.search,onChange:e=>setFilter({...filter,search:e.target.value})}),
+      h('select',{key:'st',className:'filter-select',value:filter.status,onChange:e=>setFilter({...filter,status:e.target.value})},[
+        h('option',{key:'all',value:'All'},'All Statuses'),
+        ...STATUSES.map(s=>h('option',{key:s,value:s},s)),
+      ]),
+      h('select',{key:'p',className:'filter-select',value:filter.priority,onChange:e=>setFilter({...filter,priority:e.target.value})},[
+        h('option',{key:'all',value:'All'},'All Priorities'),
+        ...PRIORITIES.map(p=>h('option',{key:p,value:p},p)),
+      ]),
+    ]),
+    reqs.length===0?h('div',{key:'empty',className:'empty-state'},[
+      h('div',{key:'i',className:'icon'},'📭'),
+      h('h4',{key:'h'},'No requests found'),
+      h('p',{key:'p'},'Try adjusting your filters'),
+    ]):h('div',{key:'list'},reqs.map((r,i)=>h('div',{key:i,className:'request-card',onClick:()=>onViewReq(r)},[
+      h('div',{key:'top',className:'request-card-top'},[
+        h('div',{key:'l'},[
+          h('div',{key:'id',style:{fontSize:'.72rem',color:'#94a3b8',marginBottom:'.15rem'}},r.id+' · '+DEPTS.find(d=>d.id===r.dept)?.name),
+          h('div',{key:'t',className:'request-card-title'},r.title),
+          r.location&&h('div',{key:'loc',style:{fontSize:'.75rem',color:'#94a3b8',marginTop:'.15rem'}},'📍 '+r.location),
+        ]),
+        h('div',{key:'badges',style:{display:'flex',flexDirection:'column',alignItems:'flex-end',gap:'.3rem'}},[
+          getStatusBadge(r.status), getPriorityBadge(r.priority),
+        ]),
+      ]),
+      h('div',{key:'meta',style:{display:'flex',gap:'1rem',fontSize:'.75rem',color:'#94a3b8',marginTop:'.4rem'}},[
+        h('span',{key:'d'},'Submitted: '+fmtDate(r.created)),
+        r.rating&&h('span',{key:'r'},'⭐ Rated: '+r.rating+'/5'),
+      ]),
+    ]))),
+  ]);
+}
+
+// ── REQUEST DETAIL ──
+function RequestDetail({req,user,users,onBack,onUpdateStatus,onAddNote,onRate}){
+  const [status,setStatus]=useState(req.status);
+  const [note,setNote]=useState('');
+  const [rating,setRating]=useState(req.rating||0);
+  const creator=users.find(u=>u.id===req.createdBy);
+  const assignee=req.assignedTo?users.find(u=>u.id===req.assignedTo):null;
+  const dept=DEPTS.find(d=>d.id===req.dept);
+  return h('div',{className:'page'},[
+    h('button',{key:'back',className:'btn-sm btn-ghost',style:{marginBottom:'1rem'},onClick:onBack},'← Back'),
+    h('div',{key:'grid',style:{display:'grid',gridTemplateColumns:'1fr 340px',gap:'1.2rem',alignItems:'start'}},[
+      h('div',{key:'left'},[
+        h('div',{key:'card',className:'card'},[
+          h('div',{key:'hd',className:'card-header'},[
+            h('div',{key:'l'},[
+              h('div',{key:'id',style:{fontSize:'.75rem',color:'#94a3b8',marginBottom:'.3rem'}},req.id),
+              h('h3',{key:'t',style:{fontSize:'1.05rem',color:'#0f2744'}},req.title),
+            ]),
+            h('div',{key:'r',style:{display:'flex',gap:'.4rem',flexDirection:'column',alignItems:'flex-end'}},[
+              getStatusBadge(req.status), getPriorityBadge(req.priority),
+            ]),
+          ]),
+          h('div',{key:'body',className:'card-body'},[
+            h('div',{key:'desc',className:'detail-section'},[
+              h('div',{key:'l',className:'detail-label'},'Description'),
+              h('p',{key:'v',className:'detail-value',style:{lineHeight:1.7}},req.desc),
+            ]),
+            h('div',{key:'info',style:{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'1rem'}},[
+              h('div',{key:'dept',className:'detail-section'},[h('div',{key:'l',className:'detail-label'},'Department'),h('div',{key:'v',className:'detail-value'},dept?.name)]),
+              h('div',{key:'cat',className:'detail-section'},[h('div',{key:'l',className:'detail-label'},'Category'),h('div',{key:'v',className:'detail-value'},req.cat)]),
+              h('div',{key:'loc',className:'detail-section'},[h('div',{key:'l',className:'detail-label'},'Location'),h('div',{key:'v',className:'detail-value'},req.location||'Not specified')]),
+              h('div',{key:'sla',className:'detail-section'},[h('div',{key:'l',className:'detail-label'},'SLA'),h('div',{key:'v',className:'detail-value'},req.sla+' hours')]),
+              creator&&h('div',{key:'by',className:'detail-section'},[h('div',{key:'l',className:'detail-label'},'Submitted By'),h('div',{key:'v',className:'detail-value'},creator.name)]),
+              assignee&&h('div',{key:'to',className:'detail-section'},[h('div',{key:'l',className:'detail-label'},'Assigned To'),h('div',{key:'v',className:'detail-value'},assignee.name)]),
+            ]),
+          ]),
+        ]),
+        (user.role==='staff'||user.role==='manager'||user.role==='admin')&&h('div',{key:'actions',className:'card',style:{marginTop:'1rem'}},[
+          h('div',{key:'hd',className:'card-header'},h('span',{key:'t',className:'card-title'},'Staff Actions')),
+          h('div',{key:'body',className:'card-body'},[
+            h('div',{key:'sg',className:'form-group'},[
+              h('label',{key:'l',className:'form-label'},'Update Status'),
+              h('div',{key:'row',style:{display:'flex',gap:'.5rem'}},[
+                h('select',{key:'s',className:'form-select',style:{flex:1},value:status,onChange:e=>setStatus(e.target.value)},
+                  STATUSES.map(s=>h('option',{key:s,value:s},s))
+                ),
+                h('button',{key:'btn',className:'btn-sm btn-blue',onClick:()=>onUpdateStatus(req.id,status)},'Update'),
+              ]),
+            ]),
+            h('div',{key:'ng',className:'form-group'},[
+              h('label',{key:'l',className:'form-label'},'Add Internal Note'),
+              h('textarea',{key:'ta',className:'form-textarea',style:{minHeight:70},placeholder:'Add a note visible to staff only...',value:note,onChange:e=>setNote(e.target.value)}),
+              h('button',{key:'btn',className:'btn-sm btn-blue',style:{marginTop:'.5rem'},onClick:()=>{onAddNote(req.id,note,user.name);setNote('');}},'Add Note'),
+            ]),
+          ]),
+        ]),
+        req.status==='Resolved'&&user.role==='resident'&&!req.rating&&h('div',{key:'rate',className:'card',style:{marginTop:'1rem'}},[
+          h('div',{key:'hd',className:'card-header'},h('span',{key:'t',className:'card-title'},'Rate this service')),
+          h('div',{key:'body',className:'card-body'},[
+            h('p',{key:'p',style:{fontSize:'.85rem',color:'#64748b',marginBottom:'1rem'}},'How satisfied were you with the resolution?'),
+            h('div',{key:'stars',className:'rating-stars',style:{marginBottom:'1rem'}},
+              [1,2,3,4,5].map(n=>h('span',{key:n,className:`star${n<=rating?' filled':''}`,onClick:()=>setRating(n)},'★'))
+            ),
+            h('button',{key:'btn',className:'btn-sm btn-blue',onClick:()=>onRate(req.id,rating)},'Submit Rating'),
+          ]),
+        ]),
+      ]),
+      h('div',{key:'right'},[
+        h('div',{key:'tl',className:'card'},[
+          h('div',{key:'hd',className:'card-header'},h('span',{key:'t',className:'card-title'},'Timeline')),
+          h('div',{key:'body',className:'card-body'},[
+            h('div',{key:'tl',className:'timeline'},req.timeline.map((tl,i)=>{
+              const colors={Submitted:'#3b82f6','Under Review':'#8b5cf6',Assigned:'#0f2744','In Progress':'#d97706',Resolved:'#16a34a',Rejected:'#dc2626',Closed:'#94a3b8'};
+              return h('div',{key:i,className:'tl-item'},[
+                h('div',{key:'dot',className:'tl-dot',style:{background:(colors[tl.status]||'#94a3b8')+'22',color:colors[tl.status]||'#94a3b8',fontSize:'.6rem'}},['✓']),
+                h('div',{key:'c',className:'tl-content'},[
+                  h('div',{key:'t',className:'tl-title'},tl.status),
+                  h('div',{key:'ti',className:'tl-time'},tl.time),
+                  h('div',{key:'n',className:'tl-note'},tl.note),
+                ]),
+              ]);
+            })),
+          ]),
+        ]),
+        req.notes.length>0&&h('div',{key:'notes',className:'card',style:{marginTop:'1rem'}},[
+          h('div',{key:'hd',className:'card-header'},h('span',{key:'t',className:'card-title'},'Internal Notes')),
+          h('div',{key:'body',className:'card-body'},req.notes.map((n,i)=>h('div',{key:i,style:{padding:'.7rem',background:'#f8fafc',borderRadius:'6px',marginBottom:'.5rem',borderLeft:'3px solid #e2e8f0'}},[
+            h('div',{key:'a',style:{fontSize:'.78rem',fontWeight:600,color:'#0f2744',marginBottom:'.2rem'}},n.author),
+            h('p',{key:'t',style:{fontSize:'.83rem',color:'#475569',lineHeight:1.5}},n.text),
+            h('div',{key:'ti',style:{fontSize:'.72rem',color:'#94a3b8',marginTop:'.2rem'}},n.time),
+          ]))),
+        ]),
+      ]),
+    ]),
+  ]);
+}
+
+// ── STAFF DASHBOARD ──
+function StaffDashboard({user,requests,users,onViewReq}){
+  const myReqs=requests.filter(r=>r.assignedTo===user.id);
+  const pending=myReqs.filter(r=>!['Resolved','Closed','Rejected'].includes(r.status));
+  const resolved=myReqs.filter(r=>r.status==='Resolved');
+  return h('div',{className:'page'},[
+    h('div',{key:'hd',className:'page-header'},[
+      h('h2',{key:'h'},`Staff Dashboard – ${user.name}`),
+      h('p',{key:'p'},'Manage your assigned service requests.'),
+    ]),
+    h('div',{key:'cards',className:'cards-grid'},[
+      {label:'Assigned',value:myReqs.length,icon:'📋',color:'#eff6ff'},
+      {label:'Pending',value:pending.length,icon:'⏳',color:'#fff7ed'},
+      {label:'Resolved',value:resolved.length,icon:'✅',color:'#f0fdf4'},
+      {label:'Emergency',value:myReqs.filter(r=>r.priority==='Emergency').length,icon:'🚨',color:'#fef2f2'},
+    ].map((c,i)=>h('div',{key:i,className:'stat-card'},[
+      h('div',{key:'icon',className:'icon-wrap',style:{background:c.color}},c.icon),
+      h('div',{key:'val',className:'value'},c.value),
+      h('div',{key:'lbl',className:'label'},c.label),
+    ]))),
+    h('div',{key:'card',className:'card'},[
+      h('div',{key:'hd',className:'card-header'},h('span',{key:'t',className:'card-title'},'Assigned Requests')),
+      h('div',{key:'body',className:'table-wrap'},[
+        h('table',{key:'t'},[
+          h('thead',{key:'th'},h('tr',{},[
+            h('th',{key:'id'},'ID'),h('th',{key:'title'},'Title'),h('th',{key:'dept'},'Category'),h('th',{key:'prio'},'Priority'),h('th',{key:'status'},'Status'),h('th',{key:'sla'},'SLA'),h('th',{key:'act'},'Action'),
+          ])),
+          h('tbody',{key:'tb'},myReqs.length===0?h('tr',{},[h('td',{key:'e',colSpan:7,style:{textAlign:'center',padding:'2rem',color:'#94a3b8'}},'No assigned requests')])
+            :myReqs.map((r,i)=>h('tr',{key:i},[
+            h('td',{key:'id',style:{fontWeight:600,color:'#0f2744'}},r.id),
+            h('td',{key:'t'},r.title.slice(0,35)+(r.title.length>35?'...':'')),
+            h('td',{key:'c'},r.cat),
+            h('td',{key:'p'},getPriorityBadge(r.priority)),
+            h('td',{key:'s'},getStatusBadge(r.status)),
+            h('td',{key:'sl',style:{fontSize:'.78rem',color:r.sla<=4?'#dc2626':'#64748b'}},r.sla+'h'),
+            h('td',{key:'a'},h('button',{key:'btn',className:'btn-sm btn-blue',onClick:()=>onViewReq(r)},'View')),
+          ]))),
+        ]),
+      ]),
+    ]),
+  ]);
+}
+
+// ── MANAGER DASHBOARD ──
+function ManagerDashboard({user,requests,users,onViewReq}){
+  const dept=DEPTS.find(d=>d.id===user.dept);
+  const deptReqs=requests.filter(r=>r.dept===user.dept);
+  const staff=users.filter(u=>u.role==='staff'&&u.dept===user.dept);
+  return h('div',{className:'page'},[
+    h('div',{key:'hd',className:'page-header'},[
+      h('h2',{key:'h'},`${dept?.name} – Manager Dashboard`),
+      h('p',{key:'p'},'Monitor department performance and manage requests.'),
+    ]),
+    h('div',{key:'cards',className:'cards-grid'},[
+      {label:'Total',value:deptReqs.length,icon:'📋',color:'#eff6ff'},
+      {label:'Active',value:deptReqs.filter(r=>!['Resolved','Closed','Rejected'].includes(r.status)).length,icon:'⏳',color:'#fff7ed'},
+      {label:'Resolved',value:deptReqs.filter(r=>r.status==='Resolved').length,icon:'✅',color:'#f0fdf4'},
+      {label:'Breaches',value:deptReqs.filter(r=>r.priority==='Emergency'&&r.status!=='Resolved').length,icon:'⚠️',color:'#fef2f2'},
+    ].map((c,i)=>h('div',{key:i,className:'stat-card'},[
+      h('div',{key:'icon',className:'icon-wrap',style:{background:c.color}},c.icon),
+      h('div',{key:'val',className:'value'},c.value),
+      h('div',{key:'lbl',className:'label'},c.label),
+    ]))),
+    h('div',{key:'two',className:'two-col',style:{gap:'1.2rem',alignItems:'start'}},[
+      h('div',{key:'reqs',className:'card'},[
+        h('div',{key:'hd',className:'card-header'},h('span',{key:'t',className:'card-title'},'Department Requests')),
+        h('div',{key:'body',className:'table-wrap'},[
+          h('table',{key:'t'},[
+            h('thead',{key:'th'},h('tr',{},[h('th',{key:'id'},'ID'),h('th',{key:'t'},'Title'),h('th',{key:'p'},'Priority'),h('th',{key:'s'},'Status'),h('th',{key:'a'},'Action')])),
+            h('tbody',{key:'tb'},deptReqs.map((r,i)=>h('tr',{key:i},[
+              h('td',{key:'id',style:{fontWeight:600,color:'#0f2744',fontSize:'.78rem'}},r.id),
+              h('td',{key:'t',style:{fontSize:'.83rem'}},r.title.slice(0,30)+'...'),
+              h('td',{key:'p'},getPriorityBadge(r.priority)),
+              h('td',{key:'s'},getStatusBadge(r.status)),
+              h('td',{key:'a'},h('button',{key:'btn',className:'btn-sm btn-blue',onClick:()=>onViewReq(r)},'View')),
+            ]))),
+          ]),
+        ]),
+      ]),
+      h('div',{key:'staff',className:'card'},[
+        h('div',{key:'hd',className:'card-header'},h('span',{key:'t',className:'card-title'},'Staff Performance')),
+        h('div',{key:'body',className:'card-body'},staff.map((s,i)=>{
+          const assigned=deptReqs.filter(r=>r.assignedTo===s.id).length;
+          const resolved=deptReqs.filter(r=>r.assignedTo===s.id&&r.status==='Resolved').length;
+          const pct=assigned>0?Math.round(resolved/assigned*100):0;
+          return h('div',{key:i,style:{marginBottom:'1rem'}},[
+            h('div',{key:'top',style:{display:'flex',alignItems:'center',gap:'.5rem',marginBottom:'.3rem'}},[
+              h(Avatar,{key:'a',user:s,size:'-sm'}),
+              h('span',{key:'n',style:{fontSize:'.83rem',fontWeight:500,color:'#0f2744',flex:1}},s.name),
+              h('span',{key:'v',style:{fontSize:'.75rem',color:'#64748b'}},`${resolved}/${assigned} resolved`),
+            ]),
+            h('div',{key:'bar',className:'sla-bar'},[
+              h('div',{key:'fill',className:'sla-fill',style:{width:pct+'%',background:pct>70?'#16a34a':pct>40?'#d97706':'#dc2626'}}),
+            ]),
+          ]);
+        })),
+      ]),
+    ]),
+  ]);
+}
+
+// ── ADMIN DASHBOARD ──
+function AdminDashboard({requests,users,announcements}){
+  const total=requests.length;
+  const pending=requests.filter(r=>!['Resolved','Closed'].includes(r.status)).length;
+  const resolved=requests.filter(r=>r.status==='Resolved').length;
+  const emergency=requests.filter(r=>r.priority==='Emergency').length;
+  return h('div',{className:'page'},[
+    h('div',{key:'hd',className:'page-header'},[
+      h('h2',{key:'h'},'Admin Dashboard'),
+      h('p',{key:'p'},'City-wide overview of services, performance and compliance.'),
+    ]),
+    h('div',{key:'cards',className:'cards-grid',style:{gridTemplateColumns:'repeat(4,1fr)'}},[
+      {label:'Total Requests',value:total,icon:'📋',color:'#eff6ff'},
+      {label:'Pending',value:pending,icon:'⏳',color:'#fff7ed'},
+      {label:'Resolved',value:resolved,icon:'✅',color:'#f0fdf4'},
+      {label:'Emergency',value:emergency,icon:'🚨',color:'#fef2f2'},
+      {label:'Total Users',value:users.length,icon:'👥',color:'#f5f3ff'},
+      {label:'Staff Members',value:users.filter(u=>u.role==='staff').length,icon:'💼',color:'#ecfdf5'},
+      {label:'Announcements',value:announcements.length,icon:'📢',color:'#eff6ff'},
+      {label:'SLA Compliance',value:'87%',icon:'⏱️',color:'#f0fdf4'},
+    ].map((c,i)=>h('div',{key:i,className:'stat-card'},[
+      h('div',{key:'icon',className:'icon-wrap',style:{background:c.color}},c.icon),
+      h('div',{key:'val',className:'value',style:{fontSize:'1.5rem'}},c.value),
+      h('div',{key:'lbl',className:'label'},c.label),
+    ]))),
+    h('div',{key:'two',className:'two-col',style:{gap:'1.2rem',alignItems:'start',marginTop:'1.2rem'}},[
+      h('div',{key:'chart',className:'card'},[
+        h('div',{key:'hd',className:'card-header'},h('span',{key:'t',className:'card-title'},'Requests by Department')),
+        h('div',{key:'body',className:'card-body'},[
+          h('div',{key:'wrap',className:'chart-wrap'},h('canvas',{key:'c',id:'deptChart',role:'img','aria-label':'Requests by department bar chart'})),
+        ]),
+      ]),
+      h('div',{key:'chart2',className:'card'},[
+        h('div',{key:'hd',className:'card-header'},h('span',{key:'t',className:'card-title'},'Requests by Status')),
+        h('div',{key:'body',className:'card-body'},[
+          h('div',{key:'wrap',className:'chart-wrap'},h('canvas',{key:'c',id:'statusChart',role:'img','aria-label':'Requests by status doughnut chart'})),
+        ]),
+      ]),
+    ]),
+    h('div',{key:'recent',className:'card',style:{marginTop:'1.2rem'}},[
+      h('div',{key:'hd',className:'card-header'},h('span',{key:'t',className:'card-title'},'Recent City-wide Requests')),
+      h('div',{key:'body',className:'table-wrap'},[
+        h('table',{key:'t'},[
+          h('thead',{key:'th'},h('tr',{},[h('th',{key:'id'},'ID'),h('th',{key:'t'},'Title'),h('th',{key:'d'},'Department'),h('th',{key:'p'},'Priority'),h('th',{key:'s'},'Status'),h('th',{key:'dt'},'Date')])),
+          h('tbody',{key:'tb'},requests.slice(0,6).map((r,i)=>h('tr',{key:i},[
+            h('td',{key:'id',style:{fontWeight:600,color:'#0f2744',fontSize:'.78rem'}},r.id),
+            h('td',{key:'t',style:{fontSize:'.83rem'}},r.title.slice(0,35)+'...'),
+            h('td',{key:'d',style:{fontSize:'.78rem'}},DEPTS.find(d=>d.id===r.dept)?.name),
+            h('td',{key:'p'},getPriorityBadge(r.priority)),
+            h('td',{key:'s'},getStatusBadge(r.status)),
+            h('td',{key:'dt',style:{fontSize:'.78rem',color:'#94a3b8'}},fmtDate(r.created)),
+          ]))),
+        ]),
+      ]),
+    ]),
+  ]);
+}
+
+// ── ANALYTICS ──
+function Analytics({requests}){
+  return h('div',{className:'page'},[
+    h('div',{key:'hd',className:'page-header'},[
+      h('h2',{key:'h'},'Analytics & Reports'),
+      h('p',{key:'p'},'City-wide performance metrics and trends.'),
+    ]),
+    h('div',{key:'cards',className:'cards-grid'},[
+      {label:'Avg Resolution Time',value:'18.4h',icon:'⏱️',color:'#eff6ff'},
+      {label:'SLA Compliance',value:'87%',icon:'✅',color:'#f0fdf4'},
+      {label:'Resident Satisfaction',value:'4.2/5',icon:'⭐',color:'#fff7ed'},
+      {label:'Emergency Response',value:'2.1h avg',icon:'🚨',color:'#fef2f2'},
+    ].map((c,i)=>h('div',{key:i,className:'stat-card'},[
+      h('div',{key:'icon',className:'icon-wrap',style:{background:c.color}},c.icon),
+      h('div',{key:'val',className:'value',style:{fontSize:'1.4rem'}},c.value),
+      h('div',{key:'lbl',className:'label'},c.label),
+    ]))),
+    h('div',{key:'grid',className:'two-col',style:{gap:'1.2rem',marginTop:'1.2rem',alignItems:'start'}},[
+      h('div',{key:'trend',className:'card'},[
+        h('div',{key:'hd',className:'card-header'},h('span',{key:'t',className:'card-title'},'Monthly Request Trend')),
+        h('div',{key:'body',className:'card-body'},[h('div',{key:'w',style:{height:220}},h('canvas',{key:'c',id:'trendChart',role:'img','aria-label':'Monthly trend line chart'}))]),
+      ]),
+      h('div',{key:'prio',className:'card'},[
+        h('div',{key:'hd',className:'card-header'},h('span',{key:'t',className:'card-title'},'Requests by Priority')),
+        h('div',{key:'body',className:'card-body'},[h('div',{key:'w',style:{height:220}},h('canvas',{key:'c',id:'prioChart',role:'img','aria-label':'Priority distribution chart'}))]),
+      ]),
+    ]),
+    h('div',{key:'sla',className:'card',style:{marginTop:'1.2rem'}},[
+      h('div',{key:'hd',className:'card-header'},h('span',{key:'t',className:'card-title'},'SLA Performance by Department')),
+      h('div',{key:'body',className:'card-body'},[
+        h('div',{key:'w',style:{height:180}},h('canvas',{key:'c',id:'slaChart',role:'img','aria-label':'SLA compliance horizontal bar chart'})),
+      ]),
+    ]),
+  ]);
+}
+
+// ── USERS MANAGEMENT ──
+function UsersManagement({users}){
+  const [filter,setFilter]=useState('All');
+  const filtered=filter==='All'?users:users.filter(u=>u.role===filter);
+  return h('div',{className:'page'},[
+    h('div',{key:'hd',className:'page-header',style:{display:'flex',alignItems:'flex-start',justifyContent:'space-between'}},[
+      h('div',{key:'l'},[h('h2',{key:'h'},'User Management'),h('p',{key:'p'},`${filtered.length} users`)]),
+      h('button',{key:'btn',className:'btn-sm btn-blue'},'+ Add User'),
+    ]),
+    h('div',{key:'tabs',className:'tab-row'},
+      ['All','resident','staff','manager','admin'].map(r=>h('div',{key:r,className:`tab${filter===r?' active':''}`,onClick:()=>setFilter(r)},r.charAt(0).toUpperCase()+r.slice(1)))
+    ),
+    h('div',{key:'table',className:'card'},[
+      h('div',{key:'body',className:'table-wrap'},[
+        h('table',{key:'t'},[
+          h('thead',{key:'th'},h('tr',{},[h('th',{key:'u'},'User'),h('th',{key:'e'},'Email'),h('th',{key:'r'},'Role'),h('th',{key:'d'},'Department'),h('th',{key:'a'},'Actions')])),
+          h('tbody',{key:'tb'},filtered.map((u,i)=>h('tr',{key:i},[
+            h('td',{key:'u'},[h('div',{key:'w',style:{display:'flex',alignItems:'center',gap:'.6rem'}},[
+              h(Avatar,{key:'av',user:u,size:'-sm'}),
+              h('span',{key:'n',style:{fontWeight:500,color:'#0f2744'}},u.name),
+            ])]),
+            h('td',{key:'e',style:{color:'#64748b',fontSize:'.83rem'}},u.email),
+            h('td',{key:'r'},h('span',{className:`badge ${u.role==='admin'?'badge-red':u.role==='manager'?'badge-purple':u.role==='staff'?'badge-blue':'badge-gray'}`},u.role)),
+            h('td',{key:'d',style:{fontSize:'.83rem',color:'#64748b'}},DEPTS.find(d=>d.id===u.dept)?.name||'—'),
+            h('td',{key:'a',style:{display:'flex',gap:'.4rem'}},[
+              h('button',{key:'e',className:'btn-sm btn-ghost'},'Edit'),
+              h('button',{key:'d',className:'btn-sm btn-danger'},'Remove'),
+            ]),
+          ]))),
+        ]),
+      ]),
+    ]),
+  ]);
+}
+
+// ── ANNOUNCEMENTS ──
+function AnnouncementsPage({announcements,user,onAdd}){
+  const [form,setForm]=useState({title:'',body:'',priority:'Medium'});
+  const [adding,setAdding]=useState(false);
+  return h('div',{className:'page'},[
+    h('div',{key:'hd',className:'page-header',style:{display:'flex',alignItems:'flex-start',justifyContent:'space-between'}},[
+      h('div',{key:'l'},[h('h2',{key:'h'},'Announcements'),h('p',{key:'p'},'City-wide public announcements')]),
+      (user.role==='admin')&&h('button',{key:'btn',className:'btn-sm btn-blue',onClick:()=>setAdding(true)},'+ New Announcement'),
+    ]),
+    adding&&h('div',{key:'form',className:'card',style:{marginBottom:'1.2rem'}},[
+      h('div',{key:'hd',className:'card-header'},[h('span',{key:'t',className:'card-title'},'New Announcement'),h('button',{key:'x',className:'modal-close',onClick:()=>setAdding(false)},'✕')]),
+      h('div',{key:'body',className:'card-body'},[
+        h('div',{key:'tg',className:'form-group'},[h('label',{key:'l',className:'form-label'},'Title'),h('input',{key:'i',className:'form-input',value:form.title,onChange:e=>setForm({...form,title:e.target.value})})]),
+        h('div',{key:'bg',className:'form-group'},[h('label',{key:'l',className:'form-label'},'Content'),h('textarea',{key:'ta',className:'form-textarea',value:form.body,onChange:e=>setForm({...form,body:e.target.value})})]),
+        h('div',{key:'pg',className:'form-group'},[h('label',{key:'l',className:'form-label'},'Priority'),h('select',{key:'s',className:'form-select',value:form.priority,onChange:e=>setForm({...form,priority:e.target.value})},[h('option',{key:'l',value:'Low'},'Low'),h('option',{key:'m',value:'Medium'},'Medium'),h('option',{key:'h',value:'High'},'High')])]),
+        h('button',{key:'btn',className:'btn-sm btn-blue',onClick:()=>{onAdd(form);setAdding(false);setForm({title:'',body:'',priority:'Medium'});}},'Publish Announcement'),
+      ]),
+    ]),
+    h('div',{key:'list'},announcements.map((a,i)=>h('div',{key:i,className:'announcement-card'},[
+      h('div',{key:'top',style:{display:'flex',justifyContent:'space-between',alignItems:'flex-start',marginBottom:'.4rem'}},[
+        h('h4',{key:'t'},a.title),
+        h('span',{key:'p',className:`badge ${a.priority==='High'?'badge-red':a.priority==='Medium'?'badge-amber':'badge-gray'}`},a.priority),
+      ]),
+      h('p',{key:'b'},a.body),
+      h('div',{key:'m',style:{display:'flex',gap:'1rem',marginTop:'.6rem',fontSize:'.75rem',color:'#94a3b8'}},[
+        h('span',{key:'d'},fmtDate(a.date)),
+        h('span',{key:'a'},'By: '+a.author),
+      ]),
+    ]))),
+  ]);
+}
+
+// ── DEPARTMENTS ──
+function DepartmentsPage(){
+  return h('div',{className:'page'},[
+    h('div',{key:'hd',className:'page-header',style:{display:'flex',alignItems:'flex-start',justifyContent:'space-between'}},[
+      h('div',{key:'l'},[h('h2',{key:'h'},'Department Management'),h('p',{key:'p'},'Manage city departments and their categories')]),
+      h('button',{key:'btn',className:'btn-sm btn-blue'},'+ Add Department'),
+    ]),
+    h('div',{key:'grid',className:'depts-grid',style:{gridTemplateColumns:'repeat(auto-fit,minmax(280px,1fr))'}},
+      DEPTS.map((d,i)=>h('div',{key:i,className:'card'},[
+        h('div',{key:'hd',className:'card-header'},[
+          h('div',{key:'l',style:{display:'flex',alignItems:'center',gap:'.6rem'}},[
+            h('span',{key:'icon',style:{fontSize:'1.3rem'}},d.icon),
+            h('span',{key:'n',className:'card-title'},d.name),
+          ]),
+          h('div',{key:'btns',style:{display:'flex',gap:'.3rem'}},[h('button',{key:'e',className:'btn-sm btn-ghost'},'Edit'),h('button',{key:'d',className:'btn-sm btn-danger'},'Delete')]),
+        ]),
+        h('div',{key:'body',className:'card-body'},[
+          h('div',{key:'cats',style:{marginBottom:'.8rem'}},[
+            h('div',{key:'l',style:{fontSize:'.75rem',color:'#64748b',fontWeight:600,marginBottom:'.5rem'}},'Categories'),
+            h('div',{key:'tags',style:{display:'flex',flexWrap:'wrap',gap:'.4rem'}},d.sub.map((s,j)=>h('span',{key:j,className:'badge badge-blue'},s))),
+          ]),
+        ]),
+      ]))
+    ),
+  ]);
+}
+
+// ── CATEGORIES ──
+function CategoriesPage(){
+  return h('div',{className:'page'},[
+    h('div',{key:'hd',className:'page-header',style:{display:'flex',alignItems:'flex-start',justifyContent:'space-between'}},[
+      h('div',{key:'l'},[h('h2',{key:'h'},'Category Management'),h('p',{key:'p'},'Manage request categories per department')]),
+      h('button',{key:'btn',className:'btn-sm btn-blue'},'+ Add Category'),
+    ]),
+    h('div',{key:'table',className:'card'},[
+      h('div',{key:'body',className:'table-wrap'},[
+        h('table',{key:'t'},[
+          h('thead',{key:'th'},h('tr',{},[h('th',{key:'n'},'Category'),h('th',{key:'d'},'Department'),h('th',{key:'r'},'Total Requests'),h('th',{key:'a'},'Actions')])),
+          h('tbody',{key:'tb'},CATS.map((c,i)=>{
+            const dept=DEPTS.find(d=>d.sub.includes(c));
+            return h('tr',{key:i},[
+              h('td',{key:'n',style:{fontWeight:500,color:'#0f2744'}},c),
+              h('td',{key:'d',style:{fontSize:'.83rem'}},dept?.name||'—'),
+              h('td',{key:'r'},Math.floor(Math.random()*20+1)),
+              h('td',{key:'a',style:{display:'flex',gap:'.3rem'}},[h('button',{key:'e',className:'btn-sm btn-ghost'},'Edit'),h('button',{key:'d',className:'btn-sm btn-danger'},'Delete')]),
+            ]);
+          })),
+        ]),
+      ]),
+    ]),
+  ]);
+}
+
+// ── PROFILE ──
+function ProfilePage({user}){
+  return h('div',{className:'page'},[
+    h('div',{key:'hd',className:'page-header'},h('h2',{key:'h'},'My Profile')),
+    h('div',{key:'card',className:'card',style:{maxWidth:540}},[
+      h('div',{key:'hd',className:'card-header'},h('span',{key:'t',className:'card-title'},'Account Information')),
+      h('div',{key:'body',className:'card-body'},[
+        h('div',{key:'avatar-section',style:{display:'flex',alignItems:'center',gap:'1.2rem',marginBottom:'1.5rem',padding:'1rem',background:'#f8fafc',borderRadius:'10px'}},[
+          h('div',{key:'av',className:'avatar avatar-lg',style:{background:user.color+'22',color:user.color,border:`3px solid ${user.color}44`,fontSize:'1.2rem',fontWeight:700}},user.avatar||initials(user.name)),
+          h('div',{key:'info'},[
+            h('div',{key:'n',style:{fontWeight:700,fontSize:'1.1rem',color:'#0f2744'}},user.name),
+            h('div',{key:'e',style:{color:'#64748b',fontSize:'.85rem'}},user.email),
+            h('span',{key:'r',className:`badge ${user.role==='admin'?'badge-red':user.role==='manager'?'badge-purple':'badge-blue'}`,style:{marginTop:'.3rem'}},user.role),
+          ]),
+        ]),
+        h('div',{key:'ng',className:'form-group'},[h('label',{key:'l',className:'form-label'},'Full Name'),h('input',{key:'i',className:'form-input',defaultValue:user.name})]),
+        h('div',{key:'eg',className:'form-group'},[h('label',{key:'l',className:'form-label'},'Email'),h('input',{key:'i',className:'form-input',defaultValue:user.email,type:'email'})]),
+        h('div',{key:'pg',className:'form-group'},[h('label',{key:'l',className:'form-label'},'New Password'),h('input',{key:'i',className:'form-input',type:'password',placeholder:'Leave blank to keep current'})]),
+        h('button',{key:'btn',className:'btn-sm btn-blue',style:{marginTop:'.5rem'}},'Save Changes'),
+      ]),
+    ]),
+  ]);
+}
+
+// ── NOTIFICATIONS MODAL ──
+function NotificationsModal({onClose}){
+  const notifs=[
+    {icon:'✅',color:'#dcfce7',text:'Your request REQ-001 has been updated to In Progress',time:'2 hours ago',read:false},
+    {icon:'📋',color:'#eff6ff',text:'New request REQ-005 submitted in your department',time:'4 hours ago',read:false},
+    {icon:'⚠️',color:'#fef3c7',text:'SLA breach warning: REQ-002 approaching deadline',time:'1 day ago',read:true},
+    {icon:'🔔',color:'#f5f3ff',text:'Ahmed Raza assigned REQ-003 to David Kim',time:'2 days ago',read:true},
+  ];
+  return h('div',{className:'modal-overlay',onClick:e=>{if(e.target.className==='modal-overlay')onClose();}},[
+    h('div',{key:'modal',className:'modal',style:{maxWidth:400}},[
+      h('div',{key:'hd',className:'modal-header'},[
+        h('h3',{key:'t'},'Notifications'),
+        h('button',{key:'x',className:'modal-close',onClick:onClose},'✕'),
+      ]),
+      h('div',{key:'body'},notifs.map((n,i)=>h('div',{key:i,className:`notif-item${n.read?'':' unread'}`},[
+        h('div',{key:'icon',className:'notif-icon',style:{background:n.color}},n.icon),
+        h('div',{key:'c'},[
+          h('div',{key:'t',className:'notif-text'},n.text),
+          h('div',{key:'ti',className:'notif-time'},n.time),
+        ]),
+      ]))),
+    ]),
+  ]);
+}
+
+// ── CHARTS INIT ──
+function initCharts(requests){
+  // Dept chart
+  const deptCtx=document.getElementById('deptChart');
+  if(deptCtx&&!deptCtx._chart){
+    deptCtx._chart=new Chart(deptCtx,{type:'bar',data:{labels:DEPTS.map(d=>d.name.split(' ').slice(0,2).join(' ')),datasets:[{label:'Requests',data:DEPTS.map(d=>requests.filter(r=>r.dept===d.id).length),backgroundColor:['#3b82f6','#8b5cf6','#ef4444'],borderRadius:6}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,grid:{color:'#f1f5f9'}},x:{grid:{display:false}}}}});
+  }
+  // Status chart
+  const statusCtx=document.getElementById('statusChart');
+  if(statusCtx&&!statusCtx._chart){
+    const statCounts=STATUSES.map(s=>requests.filter(r=>r.status===s).length);
+    statusCtx._chart=new Chart(statusCtx,{type:'doughnut',data:{labels:STATUSES,datasets:[{data:statCounts,backgroundColor:['#94a3b8','#3b82f6','#0f2744','#d97706','#16a34a','#ef4444','#64748b'],borderWidth:2,borderColor:'#fff'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{font:{size:10},padding:8}}}}});
+  }
+  // Trend chart
+  const trendCtx=document.getElementById('trendChart');
+  if(trendCtx&&!trendCtx._chart){
+    trendCtx._chart=new Chart(trendCtx,{type:'line',data:{labels:['Jan','Feb','Mar','Apr','May','Jun'],datasets:[{label:'Requests',data:[45,62,38,71,55,80],borderColor:'#3b82f6',backgroundColor:'rgba(59,130,246,.1)',fill:true,tension:.4,pointRadius:4,pointBackgroundColor:'#3b82f6'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,grid:{color:'#f1f5f9'}},x:{grid:{display:false}}}}});
+  }
+  // Priority chart
+  const prioCtx=document.getElementById('prioChart');
+  if(prioCtx&&!prioCtx._chart){
+    prioCtx._chart=new Chart(prioCtx,{type:'doughnut',data:{labels:PRIORITIES,datasets:[{data:PRIORITIES.map(p=>requests.filter(r=>r.priority===p).length),backgroundColor:['#94a3b8','#3b82f6','#d97706','#ef4444'],borderWidth:2,borderColor:'#fff'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{font:{size:10},padding:8}}}}});
+  }
+  // SLA chart
+  const slaCtx=document.getElementById('slaChart');
+  if(slaCtx&&!slaCtx._chart){
+    slaCtx._chart=new Chart(slaCtx,{type:'bar',data:{labels:DEPTS.map(d=>d.name.split(' ').slice(0,2).join(' ')),datasets:[{label:'SLA Compliance %',data:[92,85,78],backgroundColor:['#3b82f6','#8b5cf6','#ef4444'],borderRadius:4}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{beginAtZero:true,max:100,grid:{color:'#f1f5f9'}},y:{grid:{display:false}}}}});
+  }
+}
+
+// ── APP ──
+function App(){
+  const [screen,setScreen]=useState('landing'); // landing|login|register|app
+  const [currentUser,setCurrentUser]=useState(null);
+  const [activePage,setActivePage]=useState('dashboard');
+  const [requests,setRequests]=useState(REQUESTS_SEED);
+  const [announcements,setAnnouncements]=useState(ANNOUNCEMENTS);
+  const [showNotif,setShowNotif]=useState(false);
+  const [viewingReq,setViewingReq]=useState(null);
+
+  useEffect(()=>{
+    if(activePage==='dashboard'&&(currentUser?.role==='admin')){
+      setTimeout(()=>initCharts(requests),100);
+    }
+    if(activePage==='analytics'){
+      setTimeout(()=>initCharts(requests),100);
+    }
+  },[activePage,requests,currentUser]);
+
+  function handleLogin(user){setCurrentUser(user);setScreen('app');setActivePage('dashboard');setViewingReq(null);}
+  function handleRegister(user){setCurrentUser(user);setScreen('app');setActivePage('dashboard');setViewingReq(null);}
+  function handleLogout(){setCurrentUser(null);setScreen('landing');setActivePage('dashboard');setViewingReq(null);}
+  function handleSubmitReq(req){setRequests([...requests,req]);}
+  function handleUpdateStatus(id,status){setRequests(reqs=>reqs.map(r=>r.id===id?{...r,status,timeline:[...r.timeline,{status,time:new Date().toLocaleString(),note:`Status updated to ${status}`}]}:r));}
+  function handleAddNote(id,text,author){setRequests(reqs=>reqs.map(r=>r.id===id?{...r,notes:[...r.notes,{author,text,time:new Date().toLocaleString()}]}:r));}
+  function handleRate(id,rating){setRequests(reqs=>reqs.map(r=>r.id===id?{...r,rating}:r));}
+  function handleAddAnn(form){setAnnouncements([{...form,id:Date.now(),date:new Date().toISOString().split('T')[0],author:currentUser.name},...announcements]);}
+
+  function renderPage(){
+    if(viewingReq){
+      const liveReq=requests.find(r=>r.id===viewingReq.id)||viewingReq;
+      return h(RequestDetail,{key:'detail',req:liveReq,user:currentUser,users:USERS,onBack:()=>setViewingReq(null),onUpdateStatus:handleUpdateStatus,onAddNote:handleAddNote,onRate:handleRate});
+    }
+    switch(activePage){
+      case 'dashboard':
+        if(currentUser.role==='resident')return h(ResidentDashboard,{user:currentUser,requests,announcements,onNav:setActivePage,onViewReq:setViewingReq});
+        if(currentUser.role==='staff')return h(StaffDashboard,{user:currentUser,requests,users:USERS,onViewReq:setViewingReq});
+        if(currentUser.role==='manager')return h(ManagerDashboard,{user:currentUser,requests,users:USERS,onViewReq:setViewingReq});
+        return h(AdminDashboard,{requests,users:USERS,announcements});
+      case 'submit':return h(SubmitRequest,{user:currentUser,onSubmit:handleSubmitReq});
+      case 'requests':return h(MyRequests,{user:currentUser,requests,onViewReq:setViewingReq});
+      case 'analytics':return h(Analytics,{requests});
+      case 'users':return h(UsersManagement,{users:USERS});
+      case 'departments':return h(DepartmentsPage,{});
+      case 'categories':return h(CategoriesPage,{});
+      case 'announcements':return h(AnnouncementsPage,{announcements,user:currentUser,onAdd:handleAddAnn});
+      case 'profile':return h(ProfilePage,{user:currentUser});
+      default:return h(ResidentDashboard,{user:currentUser,requests,announcements,onNav:setActivePage,onViewReq:setViewingReq});
+    }
+  }
+
+  const pageTitles={dashboard:'Dashboard',submit:'Submit Request',requests:'Service Requests',analytics:'Analytics',users:'User Management',departments:'Departments',categories:'Categories',announcements:'Announcements',profile:'My Profile'};
+
+  if(screen==='landing')return h(Landing,{key:'landing',onLogin:()=>setScreen('login'),onRegister:()=>setScreen('register')});
+  if(screen==='login')return h(LoginPage,{key:'login',onLogin:handleLogin,onRegister:()=>setScreen('register')});
+  if(screen==='register')return h(RegisterPage,{key:'reg',onRegister:handleRegister,onLogin:()=>setScreen('login')});
+
+  return h('div',{key:'app',className:'app'},[
+    h(Sidebar,{key:'sb',role:currentUser.role,active:activePage,onNav:(p)=>{setActivePage(p);setViewingReq(null);},user:currentUser,onLogout:handleLogout}),
+    h('div',{key:'main',className:'main'},[
+      h(Topbar,{key:'tb',title:viewingReq?`Request ${viewingReq.id}`:pageTitles[activePage]||'Dashboard',sub:`CivConnect — ${currentUser.role.charAt(0).toUpperCase()+currentUser.role.slice(1)} Portal`,user:currentUser,onNotif:()=>setShowNotif(true),notifCount:2}),
+      h('div',{key:'content'},renderPage()),
+    ]),
+    showNotif&&h(NotificationsModal,{key:'notif',onClose:()=>setShowNotif(false)}),
+  ]);
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(h(App));
+</script>
+</body>
+</html>
